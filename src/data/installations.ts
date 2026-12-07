@@ -23,6 +23,7 @@ export const INSTALLATIONS: Installation[] = [
   { name: 'Byju George',       location: 'Thevara',       capacity: '10 kW', inverter: 'Solis',       panels: 'Waaree', img: 'BYJU-GEORGE10KWTHEVARA-SOLIS-INVERTER-PANELS-WAAREE-1.jpeg' },
   { name: 'Dhanya V.T.',       location: 'Thoppumpady',   capacity: '5 kW',  inverter: 'Eastman',     panels: 'Adani',  img: 'DHANYA V T-THOPPUMPADY-5KW-EASTMAN-INVERTER-PANELS-ADANI.jpeg' },
   { name: 'Dinhar V.R.',       location: 'Eroor',         capacity: '4 kW',  inverter: 'Sunways',     panels: 'Waaree', img: 'DINHAR V R-EROOR-4KW-SUNWAYS-INVERTER-PANELS-WAAREE.jpeg' },
+  { name: 'Dominic',           location: 'Vaduthala',     capacity: '4 kW',  inverter: 'PVblink',     panels: 'Adani',  img: 'DOMINIC-VADUTHALA-4KW-PV BLINK-INVERTER-PANELS-ADANI.jpeg' },
   { name: 'Francis',           location: 'Palluruthy',    capacity: '5 kW',  inverter: 'Solis',       panels: 'Adani',  img: 'FRANCISPALLURUTHY5KW-SOLIS-INVERTER-PANELS-ADANI.jpeg' },
   { name: 'Haridas',           location: 'Karimughal',    capacity: '5 kW',  inverter: 'Solis',       panels: 'Adani',  img: 'HARIDAS-KARIMUGHAL-5KW-SOLIS-INVERTER-PANELS-ADANI.png' },
   { name: 'Hyder',             location: 'Edapally',      capacity: '5 kW',  inverter: 'Solis',       panels: 'Waaree', img: 'HYDEREDAPALLY5KW-SOLIS-INVERTER-PANELS-WAAREE.jpeg' },
