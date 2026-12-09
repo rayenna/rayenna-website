@@ -42,6 +42,18 @@ export const TESTIMONIALS_EN: Testimonial[] = [
     meta: '',
     quote: 'Excellent service and a very good experience overall. The team was professional, friendly and responsive throughout. They explained everything clearly, completed the installation efficiently and answered all our queries. Really happy with the quality of work and after-sales support. Highly recommended.',
   },
+  {
+    initials: 'AV',
+    name: 'Ahammedunni V',
+    meta: 'Manjeri · 10 kW system',
+    quote: "I was thoroughly impressed with Rayenna's quality of work, professionalism and the support they provided throughout the project. The team was extremely helpful at every stage. The quality of the structure, the provisions they made for easy maintenance and the quality of the materials used were all top class. I am very happy with their work and will definitely recommend them.",
+  },
+  {
+    initials: 'FM',
+    name: 'Flaron Mohamad',
+    meta: 'Kollam · 5 kW system',
+    quote: 'As an NRI working in the Middle East, I needed a trustworthy and credible partner for the solar project at my paternal home in Kollam, and the Rayenna team was exactly that. They handled the project end to end and were with me throughout the journey. It was completed on time and very efficiently. They were also extremely cost-competitive and flexible. Overall, I am very happy with their work.',
+  },
 ];
 
 export const TESTIMONIALS_ML: Testimonial[] = [
@@ -80,6 +92,18 @@ export const TESTIMONIALS_ML: Testimonial[] = [
     name: 'Mahima Reghunath',
     meta: '',
     quote: 'മികച്ച സേവനവും വളരെ നല്ല അനുഭവവും. ടീം തുടക്കം മുതൽ അവസാനം വരെ പ്രൊഫഷണലും സൗഹൃദപരവും വേഗത്തിൽ പ്രതികരിക്കുന്നവരുമായിരുന്നു. എല്ലാം വ്യക്തമായി വിശദീകരിച്ചു, ഇൻസ്റ്റലേഷൻ കാര്യക്ഷമമായി പൂർത്തിയാക്കി, ഞങ്ങളുടെ എല്ലാ സംശയങ്ങൾക്കും മറുപടി നൽകി. ജോലിയുടെ ഗുണനിലവാരത്തിലും വിൽപ്പനാനന്തര സേവനത്തിലും ഏറെ സന്തുഷ്ടരാണ്. ഉറപ്പായും ശുപാർശ ചെയ്യുന്നു.',
+  },
+  {
+    initials: 'AV',
+    name: 'Ahammedunni V',
+    meta: 'മഞ്ചേരി · 10 kW സിസ്റ്റം',
+    quote: 'Rayenna-യുടെ ജോലിയുടെ ഗുണനിലവാരവും പ്രൊഫഷണലിസവും, പദ്ധതിയിലുടനീളം അവർ നൽകിയ പിന്തുണയും എന്നെ ശരിക്കും ആകർഷിച്ചു. ഓരോ ഘട്ടത്തിലും ടീം വളരെയധികം സഹായിച്ചു. ഉപയോഗിച്ച സ്ട്രക്ചറിന്റെ ഗുണനിലവാരം, അറ്റകുറ്റപ്പണികൾ എളുപ്പമാക്കാൻ അവർ ഒരുക്കിയ സൗകര്യങ്ങൾ, മെറ്റീരിയലുകളുടെ നിലവാരം എന്നിവയെല്ലാം ഒന്നാന്തരമായിരുന്നു. അവരുടെ ജോലിയിൽ ഞാൻ വളരെ സന്തുഷ്ടനാണ്, തീർച്ചയായും മറ്റുള്ളവരോടും ശുപാർശ ചെയ്യും.',
+  },
+  {
+    initials: 'FM',
+    name: 'Flaron Mohamad',
+    meta: 'കൊല്ലം · 5 kW സിസ്റ്റം',
+    quote: 'ഞാൻ മിഡിൽ ഈസ്റ്റിൽ ജോലി ചെയ്യുന്ന ഒരു പ്രവാസിയാണ്. കൊല്ലത്തുള്ള എന്റെ പിതാവിന്റെ വീട്ടിലെ സോളാർ പദ്ധതിക്ക് വിശ്വസ്തനും വിശ്വാസയോഗ്യനുമായ ഒരു പങ്കാളിയെ കണ്ടെത്തേണ്ടത് വളരെ പ്രധാനമായിരുന്നു. Rayenna ടീം അതിന് ഏറ്റവും അനുയോജ്യരായിരുന്നു. തുടക്കം മുതൽ ഒടുക്കം വരെ അവർ പദ്ധതി ഏറ്റെടുത്ത് നടത്തി, ഉടനീളം എനിക്കൊപ്പം ഉണ്ടായിരുന്നു. പറഞ്ഞ സമയത്തുതന്നെ, വളരെ കാര്യക്ഷമമായി പണി പൂർത്തിയാക്കി. നിരക്കിന്റെ കാര്യത്തിലും അവർ വളരെ ന്യായമായിരുന്നു, കാര്യങ്ങളിൽ അയവുള്ളവരുമായിരുന്നു. മൊത്തത്തിൽ അവരുടെ ജോലിയിൽ ഞാൻ വളരെ സന്തുഷ്ടനാണ്.',
   },
 ];
 
