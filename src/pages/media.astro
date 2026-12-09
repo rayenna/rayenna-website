@@ -546,20 +546,32 @@ const videoLibrarySchema = buildVideoLibrarySchema(siteUrl, videos, `${siteUrl}/
         <span class="section-tag section-tag--light">Customer Stories</span>
         <h2 class="section-title section-title--light" id="testimonials-heading">What Our Customers Say</h2>
       </div>
-      <div class="testi-track" role="list">
-        {testimonials.map((t) => (
-          <article class="testi-real-card" role="listitem">
-            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="testi-quote">{t.quote}</p>
-            <div class="testi-author">
-              <div class="testi-avatar" aria-hidden="true">{t.initials}</div>
-              <div>
-                <strong>{t.name}</strong>
-                {t.meta && <span>{t.meta}</span>}
-              </div>
-            </div>
-          </article>
-        ))}
+      <div class="testi-carousel" data-testi-carousel>
+        <button type="button" class="testi-nav testi-nav--prev" data-testi-prev aria-label="Previous reviews" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="testi-viewport">
+          <div class="testi-fade testi-fade--left" aria-hidden="true"></div>
+          <div class="testi-fade testi-fade--right" aria-hidden="true"></div>
+          <div class="testi-track" role="list" data-testi-track tabindex="0" aria-label="Customer reviews">
+            {testimonials.map((t) => (
+              <article class="testi-real-card" role="listitem">
+                <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="testi-quote">{t.quote}</p>
+                <div class="testi-author">
+                  <div class="testi-avatar" aria-hidden="true">{t.initials}</div>
+                  <div>
+                    <strong>{t.name}</strong>
+                    {t.meta && <span>{t.meta}</span>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <button type="button" class="testi-nav testi-nav--next" data-testi-next aria-label="Next reviews">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>
       <div class="testimonials-cta-row">
         <a href={`${base}/contact`} class="btn testimonials-cta">Share Your Experience →</a>
@@ -1663,36 +1675,65 @@ body.gf-sheet-open {
 
 /* ===== TESTIMONIALS ===== */
 .testimonials-section {
+  --testi-gap: 14px;
+  --testi-card-w: calc(88% - 4px);
   background: var(--color-primary);
   padding: var(--section-padding);
   scroll-margin-top: 88px;
+  overflow: hidden;
 }
 .testimonials-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
 }
-.testi-track {
+.testi-carousel {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: stretch;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
 }
-.testi-real-card {
+.testi-viewport {
+  position: relative;
   min-width: 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+.testi-fade {
+  display: none;
+}
+.testi-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--testi-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px 10px;
+  outline: none;
+}
+.testi-track::-webkit-scrollbar { display: none; }
+.testi-real-card {
+  flex: 0 0 var(--testi-card-w);
+  scroll-snap-align: start;
+  min-width: 0;
+  max-width: var(--testi-card-w);
   background: rgba(255,255,255,0.13);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: var(--radius-lg);
-  padding: 28px 24px;
+  padding: 22px 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   border: 1px solid rgba(255,255,255,0.18);
   transition: background var(--transition);
+  min-height: 280px;
 }
 .testi-real-card:hover {
   background: rgba(255,255,255,0.2);
@@ -1701,14 +1742,21 @@ body.gf-sheet-open {
   color: #fde68a;
   font-size: 1rem;
   letter-spacing: 2px;
+  flex-shrink: 0;
 }
 .testi-quote {
   color: rgba(255,255,255,0.92);
-  font-size: 0.93rem;
-  line-height: 1.85;
+  font-size: 0.9rem;
+  line-height: 1.75;
   font-style: italic;
   flex: 1;
   overflow-wrap: break-word;
+  max-height: 11.5em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.35) transparent;
+  padding-right: 4px;
 }
 .testi-quote::before { content: '\201C'; }
 .testi-quote::after  { content: '\201D'; }
@@ -1716,8 +1764,10 @@ body.gf-sheet-open {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  margin-top: auto;
 }
 .testi-avatar {
   width: 42px;
@@ -1745,9 +1795,31 @@ body.gf-sheet-open {
   font-size: 0.75rem;
   color: rgba(255,255,255,0.6);
 }
+.testi-nav {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+.testi-nav:hover:not(:disabled) {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.55);
+}
+.testi-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .testimonials-cta-row {
   text-align: center;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 .testimonials-cta {
   background: #fff;
@@ -1758,16 +1830,38 @@ body.gf-sheet-open {
   background: rgba(255,255,255,0.9);
   color: var(--color-primary);
 }
-@media (min-width: 640px) {
-  .testi-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+@media (max-width: 479px) {
+  .testi-carousel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .testi-nav {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .testimonials-section {
+    --testi-gap: 18px;
+    --testi-card-w: calc((100% - var(--testi-gap)) / 2);
+  }
+  .testi-real-card {
+    padding: 26px 22px;
+    min-height: 300px;
+  }
+  .testi-quote {
+    font-size: 0.93rem;
+    max-height: 12.25em;
   }
 }
 @media (min-width: 1100px) {
-  .testi-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .testimonials-section {
+    --testi-gap: 20px;
+    --testi-card-w: calc((100% - (2 * var(--testi-gap))) / 3);
   }
+  .testi-real-card { min-height: 310px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testi-track { scroll-behavior: auto; }
 }
 
 /* ===== CTA BANNER ===== */
@@ -2299,4 +2393,40 @@ body.gf-sheet-open {
       });
     });
   });
+</script>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-testi-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-testi-track]');
+  const prevBtn = carousel?.querySelector<HTMLButtonElement>('[data-testi-prev]');
+  const nextBtn = carousel?.querySelector<HTMLButtonElement>('[data-testi-next]');
+
+  if (carousel && track && prevBtn && nextBtn) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('.testi-real-card');
+      if (!card) return track.clientWidth * 0.85;
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '14') || 14;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const syncNav = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const x = track.scrollLeft;
+      prevBtn.disabled = x <= 4;
+      nextBtn.disabled = x >= max - 4;
+    };
+
+    const scrollByStep = (dir: 1 | -1) => {
+      track.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+
+    prevBtn.addEventListener('click', () => scrollByStep(-1));
+    nextBtn.addEventListener('click', () => scrollByStep(1));
+    track.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
+    syncNav();
+  }
 </script>
