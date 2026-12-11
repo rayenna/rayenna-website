@@ -351,6 +351,9 @@ const ui = {
       attribution: 'Reviews from Google',
       starsAria: '{n} out of 5 stars',
       sectionAria: 'Google reviews for Rayenna Energy',
+      prevAria: 'Previous Google reviews',
+      nextAria: 'Next Google reviews',
+      trackAria: 'Google review cards',
     },
     waTooltip: 'Chat with us!',
     officeMap: {
@@ -687,6 +690,9 @@ const ui = {
       attribution: 'Google-ലെ റിവ്യൂകൾ',
       starsAria: '5-ൽ {n} നക്ഷത്രം',
       sectionAria: 'റയെന്ന എനർജിയുടെ Google റിവ്യൂകൾ',
+      prevAria: 'മുമ്പത്തെ Google റിവ്യൂകൾ',
+      nextAria: 'അടുത്ത Google റിവ്യൂകൾ',
+      trackAria: 'Google റിവ്യൂ കാർഡുകൾ',
     },
     waTooltip: 'ഞങ്ങളോട് ചാറ്റ് ചെയ്യുക!',
     officeMap: {
