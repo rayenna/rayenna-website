@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import MediaGalleryLightbox from '../../components/MediaGalleryLightbox.astro';
 import BrandLogoStrip from '../../components/BrandLogoStrip.astro';
-import GoogleReviewsBand from '../../components/GoogleReviewsBand.astro';
 import { useTranslations } from '../../i18n/ui';
 import { OG } from '../../i18n/og-images';
 import { buildVideoLibrarySchema } from '../../utils/media-video-schema';
@@ -580,9 +579,6 @@ const installCount = installations.length;
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
       </div>
-    </div>
-    <GoogleReviewsBand lang="ml" tone="dark" />
-    <div class="container">
       <div class="testimonials-cta-row">
         <a href={`${mlPrefix}/contact/`} class="btn testimonials-cta">നിങ്ങളുടെ അനുഭവം പങ്കിടുക →</a>
       </div>
