@@ -7,12 +7,10 @@ import SolarNewsTicker from '../components/SolarNewsTicker.astro';
 import { OG } from '../i18n/og-images';
 import { useTranslations } from '../i18n/ui';
 import { INSTALLATIONS, locationLabel } from '../data/installations';
-import { TESTIMONIALS_EN } from '../data/testimonials';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const t = useTranslations('en');
 const mg = t.mediaGallery;
 const previewInstalls = INSTALLATIONS.slice(0, 4);
-const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
 ---
 <Layout
   title="Solar Panel Installation in Kerala | Rayenna Energy"
@@ -237,34 +235,6 @@ const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
         </div>
         <blockquote class="bill-story__quote">{t.homeConvert.billStoryQuote}</blockquote>
         <a href={`${base}/media/`} class="text-cta">{t.homeConvert.billStoryCta}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TESTIMONIALS ===== -->
-  <section class="testimonials-section" data-reveal>
-    <div class="container">
-      <div class="testimonials-header">
-        <h2 class="section-title">{t.homeConvert.testimonialsTitle}</h2>
-        <p class="testimonials-intro">{t.homeConvert.testimonialsIntro}</p>
-      </div>
-      <div class="testimonials-grid" id="home-testimonials">
-        {previewTestimonials.map((item) => (
-          <div class="tcard">
-            <div class="tcard__stars">★★★★★</div>
-            <p class="tcard__quote">{item.quote}</p>
-            <div class="tcard__author">
-              <div class="tcard__avatar">{item.initials}</div>
-              <div>
-                <strong>{item.name}</strong>
-                <span hidden={!item.meta}>{item.meta}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="testimonials-footer">
-        <a href={`${base}/media/#testimonials`} class="text-cta">{t.homeConvert.testimonialsMore}</a>
       </div>
     </div>
   </section>
@@ -1142,94 +1112,6 @@ const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
   }
 }
 
-/* ===== TESTIMONIALS ===== */
-.testimonials-section {
-  padding: var(--section-padding);
-  background: #ffffff;
-}
-.testimonials-header {
-  text-align: center;
-  margin-bottom: 48px;
-}
-.testimonials-intro {
-  color: var(--color-text-muted);
-  max-width: 580px;
-  margin: 12px auto 0;
-  line-height: 1.8;
-  font-size: 0.95rem;
-}
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-.tcard {
-  background: var(--color-light);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  border-left: 4px solid var(--color-primary);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transition: box-shadow var(--transition), transform var(--transition);
-}
-.tcard:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
-}
-.tcard__stars {
-  color: #f59e0b;
-  font-size: 1rem;
-  letter-spacing: 2px;
-}
-.tcard__quote {
-  color: var(--color-text);
-  font-size: 0.93rem;
-  line-height: 1.85;
-  font-style: italic;
-  flex: 1;
-  overflow-wrap: break-word;
-}
-.tcard__quote::before { content: '\201C'; }
-.tcard__quote::after  { content: '\201D'; }
-.tcard__author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-}
-.tcard__avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--color-secondary);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  letter-spacing: 1px;
-}
-.tcard__author strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  color: var(--color-navy);
-  margin-bottom: 2px;
-}
-.tcard__author span {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-}
-.testimonials-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 28px;
-}
 .connect-trust {
   list-style: none;
   margin: 0 0 20px;
@@ -1252,15 +1134,6 @@ const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
   color: #7dd3a8;
   font-weight: 700;
 }
-@media (min-width: 640px) {
-  .testimonials-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .testimonials-grid .tcard:last-child { grid-column: 1 / -1; max-width: calc(50% - 12px); margin-inline: auto; }
-}
-@media (min-width: 960px) {
-  .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
-  .testimonials-grid .tcard:last-child { grid-column: auto; max-width: none; margin-inline: 0; }
-}
-
 /* ===== INSTALLATIONS PREVIEW ===== */
 .installs-preview {
   padding: var(--section-padding);
@@ -1683,14 +1556,12 @@ const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
 <script>
   import { trackEvent } from '../lib/analytics';
   import { INSTALLATIONS } from '../data/installations';
-  import { TESTIMONIALS_EN } from '../data/testimonials';
   import { initHomeSpotlight } from '../lib/home-spotlight';
 
   initHomeSpotlight({
     lang: 'en',
     imgBase: import.meta.env.BASE_URL.replace(/\/$/, ''),
     installations: INSTALLATIONS,
-    testimonials: TESTIMONIALS_EN,
   });
 
   const form = document.getElementById('connect-form') as HTMLFormElement | null;

@@ -342,8 +342,9 @@ const ui = {
     },
     googleReviews: {
       eyebrow: 'Google Reviews',
-      title: 'Rated on Google',
-      intro: 'Independent feedback from homeowners who found us on Google — verified on our Business Profile.',
+      title: 'What Kerala Homeowners Say',
+      intro:
+        'Real results from real installations across Kerala. Every Rayenna system includes a 25-year panel performance warranty and end-to-end support.',
       ratingLabel: '{rating} average',
       countLabel: '{count} Google reviews',
       cta: 'Read all Google reviews',
@@ -677,8 +678,9 @@ const ui = {
     },
     googleReviews: {
       eyebrow: 'Google റിവ്യൂകൾ',
-      title: 'Google-ൽ റേറ്റ് ചെയ്തത്',
-      intro: 'Google-ൽ ഞങ്ങളെ കണ്ടെത്തിയ വീട്ടുടമസ്ഥരുടെ സ്വതന്ത്ര അഭിപ്രായങ്ങൾ — ഞങ്ങളുടെ Business Profile-ൽ സ്ഥിരീകരിച്ചത്.',
+      title: 'കേരളത്തിലെ വീട്ടുടമസ്ഥർ പറയുന്നത്',
+      intro:
+        'കേരളമെമ്പാടുള്ള യഥാർത്ഥ ഇൻസ്റ്റാളേഷനുകളുടെ ഫലങ്ങൾ. റയെന്ന ഇൻസ്റ്റാൾ ചെയ്യുന്ന ഓരോ സിസ്റ്റത്തിനും 25 വർഷ പാനൽ പെർഫോർമൻസ് വാറന്റിയും പൂർണ്ണ പിന്തുണയും.',
       ratingLabel: 'ശരാശരി {rating}',
       countLabel: '{count} Google റിവ്യൂകൾ',
       cta: 'എല്ലാ Google റിവ്യൂകളും വായിക്കുക',

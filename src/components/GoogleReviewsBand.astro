@@ -28,7 +28,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
   <div class="container google-reviews__inner">
     <div class="google-reviews__header">
       <span class="google-reviews__eyebrow">{t.eyebrow}</span>
-      <h2 class="google-reviews__title">{t.title}</h2>
+      <h2 class="section-title google-reviews__title">{t.title}</h2>
       <p class="google-reviews__intro">{t.intro}</p>
       <div class="google-reviews__score">
         <span class="google-reviews__g" aria-hidden="true">G</span>
@@ -129,19 +129,25 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     border-radius: 999px;
   }
 
+  /* Match Home section-title + testimonials-intro sizing */
   .google-reviews__title {
-    margin: 0 0 10px;
-    font-family: var(--font-heading, var(--font-display), system-ui, sans-serif);
-    font-size: clamp(1.35rem, 3vw, 1.75rem);
-    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--color-secondary, #1e3a5f);
+  }
+
+  .google-reviews--dark .google-reviews__title {
     color: var(--gr-title);
-    line-height: 1.25;
   }
 
   .google-reviews__intro {
-    margin: 0 0 18px;
-    font-size: 0.92rem;
-    line-height: 1.7;
+    color: var(--color-text-muted, #64748b);
+    max-width: 580px;
+    margin: 0 auto 18px;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .google-reviews--dark .google-reviews__intro {
     color: var(--gr-muted);
   }
 
