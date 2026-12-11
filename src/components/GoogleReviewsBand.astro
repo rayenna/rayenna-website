@@ -1,0 +1,359 @@
+---
+import {
+  GOOGLE_MAPS_REVIEWS_URL,
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT,
+  GOOGLE_REVIEWS,
+} from '../data/google-reviews';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  /** Visual tone — light for Home, dark for Media terracotta section */
+  tone?: 'light' | 'dark';
+}
+
+const { lang = 'en', tone = 'light' } = Astro.props;
+const t = useTranslations(lang).googleReviews;
+const ratingLabel = t.ratingLabel.replace('{rating}', String(GOOGLE_RATING));
+const countLabel = t.countLabel.replace('{count}', String(GOOGLE_REVIEW_COUNT));
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+---
+
+<section
+  class:list={['google-reviews', tone === 'dark' && 'google-reviews--dark']}
+  aria-label={t.sectionAria}
+  data-reveal
+>
+  <div class="container google-reviews__inner">
+    <div class="google-reviews__header">
+      <span class="google-reviews__eyebrow">{t.eyebrow}</span>
+      <h2 class="google-reviews__title">{t.title}</h2>
+      <p class="google-reviews__intro">{t.intro}</p>
+      <div class="google-reviews__score">
+        <span class="google-reviews__g" aria-hidden="true">G</span>
+        <div class="google-reviews__score-text">
+          <strong>{ratingLabel}</strong>
+          <span>{countLabel}</span>
+        </div>
+        <div class="google-reviews__score-stars" aria-hidden="true">{stars(5)}</div>
+      </div>
+    </div>
+
+    <div class="google-reviews__track" role="list">
+      {GOOGLE_REVIEWS.map((r) => (
+        <article class="google-reviews__card" role="listitem">
+          <div
+            class="google-reviews__card-stars"
+            aria-label={t.starsAria.replace('{n}', String(r.rating))}
+          >
+            {stars(r.rating)}
+          </div>
+          <p class="google-reviews__quote">{r.quote}</p>
+          <div class="google-reviews__author">
+            <div class="google-reviews__avatar" aria-hidden="true">{r.initials}</div>
+            <div>
+              <strong>{r.author}</strong>
+              <span>{r.relativeDate}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="google-reviews__footer">
+      <p class="google-reviews__attr">{t.attribution}</p>
+      <a
+        href={GOOGLE_MAPS_REVIEWS_URL}
+        class="google-reviews__cta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.cta} →
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .google-reviews {
+    --gr-bg: #f7f8fb;
+    --gr-card: #ffffff;
+    --gr-text: var(--color-text, #334155);
+    --gr-muted: var(--color-text-muted, #64748b);
+    --gr-title: var(--color-navy, #1e3a5f);
+    --gr-border: rgba(30, 58, 95, 0.1);
+    --gr-accent: var(--color-primary, #a63e3e);
+    --gr-star: #f59e0b;
+    --gr-gap: 12px;
+    --gr-card-w: min(88%, 300px);
+    padding: 40px 0 48px;
+    background: var(--gr-bg);
+    border-top: 1px solid var(--gr-border);
+    overflow: hidden;
+  }
+
+  .google-reviews--dark {
+    --gr-bg: rgba(0, 0, 0, 0.18);
+    --gr-card: rgba(255, 255, 255, 0.12);
+    --gr-text: rgba(255, 255, 255, 0.92);
+    --gr-muted: rgba(255, 255, 255, 0.65);
+    --gr-title: #ffffff;
+    --gr-border: rgba(255, 255, 255, 0.18);
+    --gr-star: #fde68a;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .google-reviews__header {
+    text-align: center;
+    margin-bottom: 28px;
+    max-width: 640px;
+    margin-inline: auto;
+    padding-inline: 8px;
+  }
+
+  .google-reviews__eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gr-accent);
+    margin-bottom: 10px;
+  }
+
+  .google-reviews--dark .google-reviews__eyebrow {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .google-reviews__title {
+    margin: 0 0 10px;
+    font-family: var(--font-heading, var(--font-display), system-ui, sans-serif);
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    color: var(--gr-title);
+    line-height: 1.25;
+  }
+
+  .google-reviews__intro {
+    margin: 0 0 18px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--gr-muted);
+  }
+
+  .google-reviews__score {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--gr-card);
+    border: 1px solid var(--gr-border);
+  }
+
+  .google-reviews__g {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(66, 133, 244, 0.35);
+    color: #4285f4;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: system-ui, sans-serif;
+  }
+
+  .google-reviews--dark .google-reviews__g {
+    background: #fff;
+  }
+
+  .google-reviews__score-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+  }
+
+  .google-reviews__score-text strong {
+    font-size: 0.95rem;
+    color: var(--gr-title);
+  }
+
+  .google-reviews__score-text span {
+    font-size: 0.78rem;
+    color: var(--gr-muted);
+  }
+
+  .google-reviews__score-stars {
+    color: var(--gr-star);
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+  }
+
+  .google-reviews__track {
+    display: flex;
+    gap: var(--gr-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 4px 12px;
+    margin-inline: -4px;
+  }
+
+  .google-reviews__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .google-reviews__card {
+    flex: 0 0 var(--gr-card-w);
+    scroll-snap-align: start;
+    background: var(--gr-card);
+    border: 1px solid var(--gr-border);
+    border-radius: var(--radius-lg, 16px);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 220px;
+  }
+
+  .google-reviews__card-stars {
+    color: var(--gr-star);
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+  }
+
+  .google-reviews__quote {
+    margin: 0;
+    flex: 1;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    font-style: italic;
+    color: var(--gr-text);
+    overflow-wrap: break-word;
+    max-height: 9.5em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .google-reviews__quote::before {
+    content: '\201C';
+  }
+  .google-reviews__quote::after {
+    content: '\201D';
+  }
+
+  .google-reviews__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gr-border);
+    margin-top: auto;
+  }
+
+  .google-reviews__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-secondary, #1e3a5f);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .google-reviews--dark .google-reviews__avatar {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .google-reviews__author strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--gr-title);
+    margin-bottom: 2px;
+  }
+
+  .google-reviews__author span {
+    font-size: 0.72rem;
+    color: var(--gr-muted);
+  }
+
+  .google-reviews__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .google-reviews__attr {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--gr-muted);
+  }
+
+  .google-reviews__cta {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--gr-accent);
+    text-decoration: none;
+  }
+
+  .google-reviews--dark .google-reviews__cta {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 18px;
+    border-radius: 999px;
+  }
+
+  .google-reviews__cta:hover {
+    text-decoration: underline;
+  }
+
+  .google-reviews--dark .google-reviews__cta:hover {
+    background: rgba(255, 255, 255, 0.22);
+    text-decoration: none;
+  }
+
+  @media (min-width: 768px) {
+    .google-reviews {
+      --gr-gap: 16px;
+      --gr-card-w: calc((100% - var(--gr-gap)) / 2.15);
+      padding: 48px 0 56px;
+    }
+    .google-reviews__card {
+      min-height: 240px;
+      padding: 22px 20px;
+    }
+    .google-reviews__footer {
+      flex-direction: row;
+      justify-content: center;
+      gap: 20px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .google-reviews {
+      --gr-card-w: calc((100% - (2 * var(--gr-gap))) / 3);
+    }
+  }
+</style>

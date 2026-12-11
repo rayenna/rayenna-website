@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BrandLogoStrip from '../components/BrandLogoStrip.astro';
 import CorporateVideoSection from '../components/CorporateVideoSection.astro';
+import GoogleReviewsBand from '../components/GoogleReviewsBand.astro';
 import SolarNewsTicker from '../components/SolarNewsTicker.astro';
 import { OG } from '../i18n/og-images';
 import { useTranslations } from '../i18n/ui';
@@ -267,6 +268,8 @@ const previewTestimonials = TESTIMONIALS_EN.slice(0, 3);
       </div>
     </div>
   </section>
+
+  <GoogleReviewsBand lang="en" tone="light" />
 
   <!-- ===== THE RAYENNA WAY ===== -->
   <section class="rayenna-way" data-reveal>
