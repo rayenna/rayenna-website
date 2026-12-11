@@ -19,8 +19,8 @@ export const TESTIMONIALS_EN: Testimonial[] = [
     quote: 'The Rayenna team was helpful and supportive at every stage — from the first call to final installation. They delivered at a very competitive price, and the quality made it exceptional value. Thoroughly satisfied!',
   },
   {
-    initials: 'BJ',
-    name: 'Baiju',
+    initials: 'BG',
+    name: 'Byju George',
     meta: 'Ernakulam · 10 kW system',
     quote: "Rayenna's team truly impressed me — professional, helpful, and knowledgeable. Their pricing is unbeatable, and their support doesn't stop after installation. I've already recommended them to several of my contacts and will continue to do so!",
   },
@@ -70,8 +70,8 @@ export const TESTIMONIALS_ML: Testimonial[] = [
     quote: 'തുടക്കം മുതൽ അവസാനം വരെ റയെന്ന ടീം ഒപ്പം നിന്നു — ഒരു ടെൻഷനും ഇല്ലാതെ. വില കേട്ടപ്പോൾ ഞാൻ ആദ്യം അത്ഭുതപ്പെട്ടു — ഇത്ര നല്ല സർവീസിന് ഇത്രയും കുറഞ്ഞ നിരക്കോ? പൈസ ഈടാക്കുന്നതിലും കൂടുതൽ മൂല്യം തരുന്ന ടീം.',
   },
   {
-    initials: 'BJ',
-    name: 'Baiju',
+    initials: 'BG',
+    name: 'Byju George',
     meta: 'എറണാകുളം · 10 kW സിസ്റ്റം',
     quote: 'ടീമിന്റെ സമീപനവും പ്രൊഫഷണലിസവും എനിക്ക് ശരിക്കും ഇഷ്ടപ്പെട്ടു. വളരെ സഹായകരവും അറിവുള്ളവരും — വിലയിലും ആരെക്കാളും മികച്ചവർ. ഇൻസ്റ്റാളേഷന് ശേഷവും അവരുടെ പിന്തുണ ഒന്നൊന്നര തന്നെ. എന്റെ പരിചയക്കാർക്ക് പലർക്കും ഞാൻ ഇതിനകം ശുപാർശ ചെയ്തിട്ടുണ്ട് — ഇനിയും ചെയ്യും.',
   },
