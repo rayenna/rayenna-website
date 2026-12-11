@@ -33,10 +33,10 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       <div class="google-reviews__proof" role="group" aria-label={t.eyebrow}>
         <img
           class="google-reviews__badge"
-          src={`${base}/media/google-verified-reviews.jpeg`}
+          src={`${base}/media/google-verified-reviews.png`}
           alt={t.eyebrow}
-          width="678"
-          height="452"
+          width="830"
+          height="415"
           loading="lazy"
           decoding="async"
         />
@@ -168,21 +168,17 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     display: block;
     height: var(--gr-proof-h);
     width: auto;
-    max-width: min(38vw, 92px);
+    /* Wider 2:1 asset — give it room beside the score chip */
+    max-width: min(46vw, 128px);
     object-fit: contain;
     object-position: center;
     flex-shrink: 0;
-    /* Soften JPEG white box on light section bg */
-    mix-blend-mode: multiply;
+    border-radius: 10px;
+    background: #000;
   }
 
   .google-reviews--dark .google-reviews__badge {
-    mix-blend-mode: normal;
-    background: #fff;
-    border-radius: 10px;
-    padding: 4px 6px;
-    box-sizing: content-box;
-    height: calc(var(--gr-proof-h) - 8px);
+    background: #000;
   }
 
   /* Match Home section-title + testimonials-intro sizing */
@@ -311,8 +307,6 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
   .google-reviews__viewport {
     min-width: 0;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
   }
 
   .google-reviews__track {
@@ -320,12 +314,13 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     gap: var(--gr-gap);
     overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 2px;
+    /* proximity = smoother native momentum on phones than mandatory */
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 8px;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    padding: 4px 2px 12px;
+    padding: 4px 8px 12px;
     outline: none;
     cursor: grab;
     touch-action: pan-x;
@@ -343,7 +338,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
   .google-reviews__card {
     flex: 0 0 var(--gr-card-w);
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     background: var(--gr-card);
     border: 1px solid var(--gr-border);
     border-radius: var(--radius-lg, 16px);
@@ -354,6 +349,9 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     min-height: 200px;
     min-width: 0;
     max-width: var(--gr-card-w);
+    /* Isolate layout; avoid paint thrash while swiping */
+    content-visibility: auto;
+    contain: content;
   }
 
   .google-reviews__card-stars {
@@ -370,9 +368,13 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     font-style: italic;
     color: var(--gr-text);
     overflow-wrap: break-word;
+    /* No nested scroll on mobile — fights horizontal swipe */
     max-height: 9.5em;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
   }
 
   .google-reviews__quote::before {
@@ -468,7 +470,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       --gr-proof-h: 60px;
     }
     .google-reviews__badge {
-      max-width: 100px;
+      max-width: 140px;
     }
     .google-reviews__proof {
       gap: 12px;
@@ -530,16 +532,32 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       max-width: 520px;
     }
     .google-reviews__badge {
-      max-width: 108px;
+      max-width: 152px;
     }
     .google-reviews__g {
       width: 32px;
       height: 32px;
       font-size: 1.05rem;
     }
+    .google-reviews__viewport {
+      mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
+    }
+    .google-reviews__track {
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 2px;
+    }
     .google-reviews__card {
       min-height: 220px;
       padding: 18px 16px;
+      scroll-snap-align: start;
+    }
+    .google-reviews__quote {
+      display: block;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
     .google-reviews__footer {
       flex-direction: row;
@@ -559,7 +577,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       max-width: 980px;
     }
     .google-reviews__badge {
-      max-width: 116px;
+      max-width: 164px;
     }
     .google-reviews__carousel {
       gap: 10px;
@@ -579,7 +597,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       --gr-proof-h: 52px;
     }
     .google-reviews__badge {
-      max-width: 78px;
+      max-width: 110px;
     }
     .google-reviews__score {
       gap: 6px;
