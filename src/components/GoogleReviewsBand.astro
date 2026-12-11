@@ -30,24 +30,22 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     <div class="google-reviews__header">
       <h2 class="section-title google-reviews__title">{t.title}</h2>
       <p class="google-reviews__intro">{t.intro}</p>
-      <div class="google-reviews__proof" role="group" aria-label={t.eyebrow}>
+      <div class="google-reviews__score" role="group" aria-label={t.eyebrow}>
         <img
           class="google-reviews__badge"
           src={`${base}/media/google-verified-reviews.png`}
-          alt={t.eyebrow}
+          alt=""
           width="830"
           height="415"
           loading="lazy"
           decoding="async"
         />
-        <div class="google-reviews__score">
-          <span class="google-reviews__g" aria-hidden="true">G</span>
-          <div class="google-reviews__score-text">
-            <strong>{ratingLabel}</strong>
-            <span>{countLabel}</span>
-          </div>
-          <div class="google-reviews__score-stars" aria-hidden="true">{stars(5)}</div>
+        <span class="google-reviews__score-rule" aria-hidden="true"></span>
+        <div class="google-reviews__score-text">
+          <strong>{ratingLabel}</strong>
+          <span>{countLabel}</span>
         </div>
+        <div class="google-reviews__score-stars" aria-hidden="true">{stars(5)}</div>
       </div>
     </div>
 
@@ -155,27 +153,6 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     padding-inline: 4px;
   }
 
-  .google-reviews__proof {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: nowrap;
-    max-width: 100%;
-  }
-
-  .google-reviews__badge {
-    display: block;
-    height: var(--gr-proof-h);
-    width: auto;
-    /* Wider 2:1 asset — give it room beside the score chip */
-    max-width: min(46vw, 128px);
-    object-fit: contain;
-    object-position: center;
-    flex-shrink: 0;
-    background: transparent;
-  }
-
   /* Match Home section-title + testimonials-intro sizing */
   .google-reviews__title {
     margin: 0 0 8px;
@@ -198,57 +175,61 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     color: var(--gr-muted);
   }
 
+  /* One label: Google Reviews art + rating + stars */
   .google-reviews__score {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: var(--gr-proof-h);
-    padding: 0 12px;
-    border-radius: 12px;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--gr-proof-h);
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 14px;
     background: var(--gr-card);
     border: 1px solid var(--gr-border);
     box-sizing: border-box;
-    flex-shrink: 1;
-    min-width: 0;
+    box-shadow: 0 1px 2px rgba(30, 58, 95, 0.04);
   }
 
-  .google-reviews__g {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #fff;
-    border: 1px solid rgba(66, 133, 244, 0.35);
-    color: #4285f4;
-    font-weight: 800;
-    font-size: 0.95rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .google-reviews__badge {
+    display: block;
+    height: calc(var(--gr-proof-h) - 6px);
+    width: auto;
+    max-width: min(42vw, 118px);
+    object-fit: contain;
+    object-position: center left;
     flex-shrink: 0;
-    font-family: system-ui, sans-serif;
+    background: transparent;
   }
 
-  .google-reviews--dark .google-reviews__g {
-    background: #fff;
+  .google-reviews__score-rule {
+    width: 1px;
+    align-self: stretch;
+    min-height: 28px;
+    margin-block: 4px;
+    background: var(--gr-border);
+    flex-shrink: 0;
   }
 
   .google-reviews__score-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
+    justify-content: center;
+    gap: 1px;
     text-align: left;
     min-width: 0;
   }
 
   .google-reviews__score-text strong {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     line-height: 1.2;
     color: var(--gr-title);
+    white-space: nowrap;
   }
 
   .google-reviews__score-text span {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     line-height: 1.25;
     color: var(--gr-muted);
     white-space: nowrap;
@@ -256,9 +237,14 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
   .google-reviews__score-stars {
     color: var(--gr-star);
-    letter-spacing: 0.5px;
-    font-size: 0.82rem;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
     flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .google-reviews--dark .google-reviews__score {
+    box-shadow: none;
   }
 
   .google-reviews__carousel {
@@ -476,26 +462,23 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
   @media (min-width: 480px) {
     .google-reviews {
-      --gr-proof-h: 60px;
-    }
-    .google-reviews__badge {
-      max-width: 140px;
-    }
-    .google-reviews__proof {
-      gap: 12px;
+      --gr-proof-h: 62px;
     }
     .google-reviews__score {
-      gap: 10px;
-      padding: 0 14px;
+      gap: 12px;
+      padding: 10px 16px;
+    }
+    .google-reviews__badge {
+      max-width: 132px;
     }
     .google-reviews__score-text strong {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
     .google-reviews__score-text span {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
     }
     .google-reviews__score-stars {
-      font-size: 0.9rem;
+      font-size: 1.05rem;
     }
   }
 
@@ -540,13 +523,22 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       margin-bottom: 16px;
       max-width: 520px;
     }
-    .google-reviews__badge {
-      max-width: 152px;
+    .google-reviews__score {
+      gap: 14px;
+      padding: 10px 18px;
+      border-radius: 16px;
     }
-    .google-reviews__g {
-      width: 32px;
-      height: 32px;
-      font-size: 1.05rem;
+    .google-reviews__badge {
+      max-width: 148px;
+    }
+    .google-reviews__score-text strong {
+      font-size: 1rem;
+    }
+    .google-reviews__score-text span {
+      font-size: 0.78rem;
+    }
+    .google-reviews__score-stars {
+      font-size: 1.1rem;
     }
     .google-reviews__viewport {
       mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
@@ -579,7 +571,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       max-width: 980px;
     }
     .google-reviews__badge {
-      max-width: 164px;
+      max-width: 160px;
     }
     .google-reviews__carousel {
       gap: 10px;
@@ -593,26 +585,27 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     }
   }
 
-  /* Very narrow phones — keep pair side-by-side, tighten score */
+  /* Very narrow phones — keep one-label layout, tighten */
   @media (max-width: 379px) {
     .google-reviews {
-      --gr-proof-h: 52px;
-    }
-    .google-reviews__badge {
-      max-width: 110px;
+      --gr-proof-h: 50px;
     }
     .google-reviews__score {
-      gap: 6px;
-      padding: 0 8px;
+      gap: 7px;
+      padding: 6px 10px;
+    }
+    .google-reviews__badge {
+      max-width: 96px;
+    }
+    .google-reviews__score-text strong {
+      font-size: 0.78rem;
+    }
+    .google-reviews__score-text span {
+      font-size: 0.62rem;
     }
     .google-reviews__score-stars {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       letter-spacing: 0;
-    }
-    .google-reviews__g {
-      width: 24px;
-      height: 24px;
-      font-size: 0.85rem;
     }
   }
 </style>
