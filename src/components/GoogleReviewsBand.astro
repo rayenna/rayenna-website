@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { lang = 'en', tone = 'light' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const t = useTranslations(lang).googleReviews;
 const ratingLabel = t.ratingLabel.replace('{rating}', String(GOOGLE_RATING));
 const countLabel = t.countLabel.replace('{count}', String(GOOGLE_REVIEW_COUNT));
@@ -27,7 +28,15 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 >
   <div class="container google-reviews__inner">
     <div class="google-reviews__header">
-      <span class="google-reviews__eyebrow">{t.eyebrow}</span>
+      <img
+        class="google-reviews__badge"
+        src={`${base}/media/google-verified-reviews.jpeg`}
+        alt={t.eyebrow}
+        width="678"
+        height="452"
+        loading="lazy"
+        decoding="async"
+      />
       <h2 class="section-title google-reviews__title">{t.title}</h2>
       <p class="google-reviews__intro">{t.intro}</p>
       <div class="google-reviews__score">
@@ -112,21 +121,22 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     padding-inline: 8px;
   }
 
-  .google-reviews__eyebrow {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gr-accent);
-    margin-bottom: 10px;
+  .google-reviews__badge {
+    display: block;
+    width: min(42vw, 148px);
+    max-width: 148px;
+    height: auto;
+    margin: 0 auto 14px;
+    /* Soften JPEG white box on light section bg */
+    mix-blend-mode: multiply;
   }
 
-  .google-reviews--dark .google-reviews__eyebrow {
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.12);
-    padding: 4px 12px;
-    border-radius: 999px;
+  .google-reviews--dark .google-reviews__badge {
+    mix-blend-mode: normal;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    box-sizing: content-box;
   }
 
   /* Match Home section-title + testimonials-intro sizing */
@@ -346,6 +356,11 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       --gr-card-w: calc((100% - var(--gr-gap)) / 2.15);
       padding: 48px 0 56px;
     }
+    .google-reviews__badge {
+      width: 168px;
+      max-width: 168px;
+      margin-bottom: 16px;
+    }
     .google-reviews__card {
       min-height: 240px;
       padding: 22px 20px;
@@ -360,6 +375,11 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
   @media (min-width: 1100px) {
     .google-reviews {
       --gr-card-w: calc((100% - (2 * var(--gr-gap))) / 3);
+    }
+    .google-reviews__badge {
+      width: 180px;
+      max-width: 180px;
+      margin-bottom: 18px;
     }
   }
 </style>
