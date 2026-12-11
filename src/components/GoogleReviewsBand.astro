@@ -318,7 +318,8 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     padding: 4px 8px 12px;
     outline: none;
     cursor: grab;
-    touch-action: pan-x;
+    /* Allow child quote boxes to take vertical pans */
+    touch-action: pan-x pan-y;
   }
 
   .google-reviews__track.is-dragging {
@@ -344,9 +345,6 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     min-height: 200px;
     min-width: 0;
     max-width: var(--gr-card-w);
-    /* Isolate layout; avoid paint thrash while swiping */
-    content-visibility: auto;
-    contain: content;
   }
 
   .google-reviews__card-stars {
@@ -358,18 +356,34 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
   .google-reviews__quote {
     margin: 0;
     flex: 1;
+    min-height: 0;
     font-size: 0.88rem;
     line-height: 1.7;
     font-style: italic;
     color: var(--gr-text);
     overflow-wrap: break-word;
-    /* No nested scroll on mobile — fights horizontal swipe */
     max-height: 9.5em;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    line-clamp: 6;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(30, 58, 95, 0.28) transparent;
+    padding-right: 4px;
+  }
+
+  .google-reviews__quote::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .google-reviews__quote::-webkit-scrollbar-thumb {
+    background: rgba(30, 58, 95, 0.28);
+    border-radius: 999px;
+  }
+
+  .google-reviews__quote::-webkit-scrollbar-track {
+    background: transparent;
   }
 
   .google-reviews__quote::before {
@@ -547,13 +561,6 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       padding: 18px 16px;
       scroll-snap-align: start;
     }
-    .google-reviews__quote {
-      display: block;
-      -webkit-line-clamp: unset;
-      line-clamp: unset;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
     .google-reviews__footer {
       flex-direction: row;
       justify-content: center;
@@ -646,10 +653,24 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
     prevBtn.addEventListener('click', () => scrollByStep(-1));
     nextBtn.addEventListener('click', () => scrollByStep(1));
 
-    /* Laptop: vertical mouse wheel → horizontal strip scroll when hovering the track */
+    const quoteFromEvent = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>('.google-reviews__quote') : null;
+
+    const quoteCanScrollVertically = (quote: HTMLElement, deltaY: number) => {
+      if (quote.scrollHeight <= quote.clientHeight + 1) return false;
+      if (deltaY < 0) return quote.scrollTop > 0;
+      return quote.scrollTop + quote.clientHeight < quote.scrollHeight - 1;
+    };
+
+    /* Laptop: vertical wheel → horizontal strip, but never steal quote scrolling */
     track.addEventListener(
       'wheel',
       (e) => {
+        const quote = quoteFromEvent(e.target);
+        if (quote && Math.abs(e.deltaY) >= Math.abs(e.deltaX) && quoteCanScrollVertically(quote, e.deltaY)) {
+          return;
+        }
+
         if (maxScroll() <= 4) return;
         const mostlyVertical = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
         const delta = mostlyVertical ? e.deltaY : e.deltaX;
@@ -664,7 +685,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       { passive: false },
     );
 
-    /* Laptop: click-and-drag to scroll */
+    /* Laptop: click-and-drag to scroll (not when starting on quote text) */
     let dragPointerId: number | null = null;
     let dragStartX = 0;
     let dragStartScroll = 0;
@@ -674,6 +695,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
       if (e.pointerType === 'touch') return;
       if (e.button !== 0) return;
       if (maxScroll() <= 4) return;
+      if (quoteFromEvent(e.target)) return;
       dragPointerId = e.pointerId;
       dragStartX = e.clientX;
       dragStartScroll = track.scrollLeft;
