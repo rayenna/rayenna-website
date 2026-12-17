@@ -4,6 +4,7 @@ import {
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
   GOOGLE_REVIEWS,
+  GOOGLE_REVIEWS_DISPLAY_COUNT,
 } from '../data/google-reviews';
 import { useTranslations, type Lang } from '../i18n/ui';
 
@@ -19,13 +20,28 @@ const t = useTranslations(lang).googleReviews;
 const ratingLabel = t.ratingLabel.replace('{rating}', String(GOOGLE_RATING));
 const countLabel = t.countLabel.replace('{count}', String(GOOGLE_REVIEW_COUNT));
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+const previewReviews = GOOGLE_REVIEWS.slice(0, GOOGLE_REVIEWS_DISPLAY_COUNT);
+const poolJson = JSON.stringify(
+  GOOGLE_REVIEWS.map((r) => ({
+    author: r.author,
+    initials: r.initials,
+    rating: r.rating,
+    relativeDate: r.relativeDate,
+    quote: r.quote,
+    starsAria: t.starsAria.replace('{n}', String(r.rating)),
+    stars: stars(r.rating),
+  })),
+).replace(/</g, '\\u003c');
 ---
 
 <section
   class:list={['google-reviews', tone === 'dark' && 'google-reviews--dark']}
   aria-label={t.sectionAria}
   data-reveal
+  data-gr-root
+  data-gr-display={String(GOOGLE_REVIEWS_DISPLAY_COUNT)}
 >
+  <script type="application/json" data-gr-pool set:html={poolJson} />
   <div class="container google-reviews__inner">
     <div class="google-reviews__header">
       <h2 class="section-title google-reviews__title">{t.title}</h2>
@@ -67,7 +83,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
           tabindex="0"
           aria-label={t.trackAria}
         >
-          {GOOGLE_REVIEWS.map((r) => (
+          {previewReviews.map((r) => (
             <article class="google-reviews__card" role="listitem">
               <div
                 class="google-reviews__card-stars"
@@ -611,6 +627,60 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 </style>
 
 <script>
+  type PoolReview = {
+    author: string;
+    initials: string;
+    rating: number;
+    relativeDate: string;
+    quote: string;
+    starsAria: string;
+    stars: string;
+  };
+
+  const pickRandom = <T,>(items: T[], n: number): T[] => {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, Math.min(n, copy.length));
+  };
+
+  const fillCard = (card: HTMLElement, review: PoolReview) => {
+    const starsEl = card.querySelector('.google-reviews__card-stars');
+    const quoteEl = card.querySelector('.google-reviews__quote');
+    const avatarEl = card.querySelector('.google-reviews__avatar');
+    const nameEl = card.querySelector('.google-reviews__author strong');
+    const dateEl = card.querySelector('.google-reviews__author span');
+    if (starsEl) {
+      starsEl.textContent = review.stars;
+      starsEl.setAttribute('aria-label', review.starsAria);
+    }
+    if (quoteEl) quoteEl.textContent = review.quote;
+    if (avatarEl) avatarEl.textContent = review.initials;
+    if (nameEl) nameEl.textContent = review.author;
+    if (dateEl) dateEl.textContent = review.relativeDate;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-gr-root]').forEach((root) => {
+    const poolEl = root.querySelector<HTMLScriptElement>('[data-gr-pool]');
+    const cards = [...root.querySelectorAll<HTMLElement>('.google-reviews__card')];
+    if (!poolEl || !cards.length) return;
+    let pool: PoolReview[] = [];
+    try {
+      pool = JSON.parse(poolEl.textContent || '[]') as PoolReview[];
+    } catch {
+      return;
+    }
+    if (pool.length <= cards.length) return;
+    const display = Number(root.dataset.grDisplay || cards.length) || cards.length;
+    const picked = pickRandom(pool, display);
+    picked.forEach((review, i) => {
+      const card = cards[i];
+      if (card) fillCard(card, review);
+    });
+  });
+
   const carousels = document.querySelectorAll<HTMLElement>('[data-gr-carousel]');
 
   carousels.forEach((carousel) => {

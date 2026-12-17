@@ -1,7 +1,10 @@
 /**
- * Curated Google reviews for the marketing site (Phase 1).
+ * Curated Google reviews for the marketing site.
  * Rating/count snapshot from Google Maps — refresh when reviewing the listing.
  * Source: https://www.google.com/maps/place/Rayenna+Energy+Private+Limited
+ *
+ * Home shows 5 at a time, chosen at random on each page load from this pool.
+ * Star-only Google ratings (no written quote) are omitted from the carousel.
  */
 export type GoogleReview = {
   author: string;
@@ -18,7 +21,34 @@ export const GOOGLE_MAPS_REVIEWS_URL =
 export const GOOGLE_RATING = 5.0;
 export const GOOGLE_REVIEW_COUNT = 22;
 
+/** How many review cards to show in the Home carousel. */
+export const GOOGLE_REVIEWS_DISPLAY_COUNT = 5;
+
 export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    author: 'Ahamed Unni',
+    initials: 'AU',
+    rating: 5,
+    relativeDate: '6 days ago',
+    quote:
+      "I was thoroughly impressed with Rayenna's quality of work, professionalism and the support they provided throughout the project. The team was extremely helpful at every stage. The quality of the structure, the provisions they made for easy maintenance and the quality of the materials used were all top class. I am very happy with their work and will definitely recommend them.",
+  },
+  {
+    author: 'Flaron Shafeeq',
+    initials: 'FS',
+    rating: 5,
+    relativeDate: 'a week ago',
+    quote:
+      'As an NRI working in the Middle East, I needed a trustworthy and credible partner for the solar project at my paternal home in Kollam, and the Rayenna team was exactly that. They handled the project end to end and were with me throughout the journey. It was completed on time and very efficiently. They were also extremely cost-competitive and flexible. Overall, I am very happy with their work.',
+  },
+  {
+    author: 'Mahima Reghunath',
+    initials: 'MR',
+    rating: 5,
+    relativeDate: '2 months ago',
+    quote:
+      'Excellent service and a very good experience overall. The team was professional, friendly, and responsive throughout the entire process. They explained everything clearly, completed the installation efficiently, and made sure all our queries were addressed. Really happy with the quality of work and after-sales support. The service was smooth, reliable, and hassle-free. Highly recommended.',
+  },
   {
     author: 'Sinto Thomas',
     initials: 'ST',
@@ -28,20 +58,12 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
       'Excellent experience with Rayenna Energy for our solar installation! The team was professional, responsive, and completed the installation efficiently. The quality of work and overall service were very good. Highly recommended for anyone planning to install a solar power system!',
   },
   {
-    author: 'Mahima Reghunath',
-    initials: 'MR',
-    rating: 5,
-    relativeDate: '2 months ago',
-    quote:
-      'Excellent service and a very good experience overall. The team was professional, friendly and responsive throughout. They explained everything clearly, completed the installation efficiently and answered all our queries. Really happy with the quality of work and after-sales support. Highly recommended.',
-  },
-  {
     author: 'Snoby Babu',
     initials: 'SB',
     rating: 5,
-    relativeDate: '5 months ago',
+    relativeDate: '6 months ago',
     quote:
-      'Had an excellent experience with Rayenna Solar. From the very beginning, their team provided a clear and detailed briefing on the plans, installation steps, and approval process. They guided me through each stage with professionalism and transparency. The final setup exceeded my expectations. Highly recommend!',
+      'Had an excellent experience with Rayenna Solar. From the very beginning, their team provided a clear and detailed briefing on the plans, installation steps, and approval process. They guided me through each stage with professionalism and transparency, making the entire journey smooth and stress-free. The installation itself was carried out with precision and efficiency, and the final setup exceeded my expectations. Their dedication and expertise truly stood out, and I’m very happy with the solar system they installed for my home. Highly recommend them!',
   },
   {
     author: 'Arun Balakrishnan',
@@ -57,5 +79,33 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     relativeDate: 'a month ago',
     quote: 'Professional and friendly staff.',
+  },
+  {
+    author: 'Angelo Thomas',
+    initials: 'AT',
+    rating: 5,
+    relativeDate: '5 months ago',
+    quote: 'Good service & support',
+  },
+  {
+    author: 'Babu Joseph',
+    initials: 'BJ',
+    rating: 5,
+    relativeDate: '5 months ago',
+    quote: 'Highly recommended!!',
+  },
+  {
+    author: 'Nisha Narendran',
+    initials: 'NN',
+    rating: 5,
+    relativeDate: '6 months ago',
+    quote: 'Amazing',
+  },
+  {
+    author: 'Arjun Arju',
+    initials: 'AA',
+    rating: 5,
+    relativeDate: 'a year ago',
+    quote: 'I Highly recommended this business',
   },
 ];
