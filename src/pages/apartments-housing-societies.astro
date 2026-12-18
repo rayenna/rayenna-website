@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { OG } from '../i18n/og-images';
+import { INSTALLATIONS, locationLabel } from '../data/installations';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const previewInstalls = INSTALLATIONS.slice(0, 4);
 const waText = encodeURIComponent(
   'Hi Rayenna, our apartment association would like a solar feasibility study.'
 );
@@ -210,23 +212,17 @@ const ogImage = OG.services;
     <div class="container">
       <h2 id="apt-gallery-title" class="section-title">Real Rayenna rooftops across Kerala</h2>
       <p class="apt-lead">Home installs we have completed — the same quality and process we bring to society feasibility studies.</p>
-      <div class="apt-gallery">
-        <a class="apt-gallery__item" href={`${base}/media/`}>
-          <img src={`${base}/media/references/ARUN-KOLLAM-5KW-SOLIS-INVERTER-PANELS-WAAREE.jpeg`} alt="5 kW solar installation for Arun in Kollam" loading="lazy" />
-          <span>Arun · Kollam · 5 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/media/`}>
-          <img src={`${base}/media/references/SESSY ANTONY-CHOTTANIKKARA-6KW-DEYE-INVERTER-PANELS-EMMVEE.jpeg`} alt="6 kW solar installation for Sessy Antony in Chottanikkara" loading="lazy" />
-          <span>Sessy Antony · Chottanikkara · 6 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/media/`}>
-          <img src={`${base}/media/references/SURESH-EROOR-4KW-SUNWAYS-INVERTER-PANELS-WAAREE.jpeg`} alt="4 kW solar installation for Suresh in Eroor" loading="lazy" />
-          <span>Suresh · Eroor · 4 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/media/`}>
-          <img src={`${base}/media/references/DHANYA V T-THOPPUMPADY-5KW-EASTMAN-INVERTER-PANELS-ADANI.jpeg`} alt="5 kW solar installation for Dhanya V.T. in Thoppumpady" loading="lazy" />
-          <span>Dhanya V.T. · Thoppumpady · 5 kW</span>
-        </a>
+      <div class="apt-gallery" id="apt-gallery">
+        {previewInstalls.map((item) => (
+          <a class="apt-gallery__item" href={`${base}/media/`}>
+            <img
+              src={`${base}/media/references/${item.img}`}
+              alt={`${item.capacity} solar installation for ${item.name} in ${item.location}`}
+              loading="lazy"
+            />
+            <span>{item.name} · {locationLabel(item.location, 'en')} · {item.capacity}</span>
+          </a>
+        ))}
       </div>
       <p class="apt-gallery__cta"><a href={`${base}/media/`}>View all installations →</a></p>
     </div>
@@ -1469,6 +1465,14 @@ const ogImage = OG.services;
 
 <script>
   import { trackEvent } from '../lib/analytics';
+  import { INSTALLATIONS } from '../data/installations';
+  import { initAptRooftopsSpotlight } from '../lib/home-spotlight';
+
+  initAptRooftopsSpotlight({
+    lang: 'en',
+    imgBase: import.meta.env.BASE_URL.replace(/\/$/, ''),
+    installations: INSTALLATIONS,
+  });
 
   document.querySelectorAll('[data-apt-faq] .accordion-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {

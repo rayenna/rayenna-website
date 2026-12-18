@@ -40,3 +40,28 @@ export function initHomeSpotlight(opts: {
     if (metaEl) metaEl.textContent = `${loc} · ${item.capacity}`;
   });
 }
+
+/** Apartments page “Real Rayenna rooftops” strip — 4 random installs per load. */
+export function initAptRooftopsSpotlight(opts: {
+  lang: 'en' | 'ml';
+  imgBase: string;
+  installations: readonly Installation[];
+}): void {
+  const cards = document.querySelectorAll<HTMLElement>('#apt-gallery .apt-gallery__item');
+  if (!cards.length) return;
+
+  const picked = pickN(opts.installations, cards.length);
+  picked.forEach((item, i) => {
+    const card = cards[i];
+    if (!card) return;
+    const loc = locationLabel(item.location, opts.lang);
+    const label = `${item.name} · ${loc} · ${item.capacity}`;
+    const img = card.querySelector('img');
+    const caption = card.querySelector('span');
+    if (img) {
+      img.src = `${opts.imgBase}/media/references/${item.img}`;
+      img.alt = installAlt(item, opts.lang);
+    }
+    if (caption) caption.textContent = label;
+  });
+}

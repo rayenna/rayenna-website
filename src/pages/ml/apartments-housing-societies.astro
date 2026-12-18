@@ -2,9 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { OG } from '../../i18n/og-images';
 import { apartmentsFaqsMl } from '../../i18n/apartments-faqs-ml';
+import { INSTALLATIONS, locationLabel } from '../../data/installations';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const mlPrefix = '/ml';
+const previewInstalls = INSTALLATIONS.slice(0, 4);
 const waText = encodeURIComponent(
   'ഹായ് റയെന്ന, ഞങ്ങളുടെ അപ്പാർട്ട്മെന്റ് അസോസിയേഷന് സോളാർ സാധ്യതാ പഠനം വേണം.'
 );
@@ -173,23 +175,20 @@ const ogImage = OG.services;
     <div class="container">
       <h2 id="apt-gallery-title" class="section-title">കേരളത്തിലെയുള്ള യഥാർത്ഥ റയെന്ന റൂഫ്ട്ടപ്പുകൾ</h2>
       <p class="apt-lead">ഞങ്ങൾ പൂര്ത്തിയാക്കിയ വീട്ടു ഇൻസ്റ്റലേഷനുകൾ — സൊസൈറ്റി സാധ്യതാ പഠനത്തിലും അതേ ഗുണമാന് പ്രക്രിയയും.</p>
-      <div class="apt-gallery">
-        <a class="apt-gallery__item" href={`${base}/ml/media/`}>
-          <img src={`${base}/media/references/ARUN-KOLLAM-5KW-SOLIS-INVERTER-PANELS-WAAREE.jpeg`} alt="Arun · Kollam · 5 kW" loading="lazy" />
-          <span>Arun · Kollam · 5 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/ml/media/`}>
-          <img src={`${base}/media/references/SESSY ANTONY-CHOTTANIKKARA-6KW-DEYE-INVERTER-PANELS-EMMVEE.jpeg`} alt="Sessy Antony · Chottanikkara · 6 kW" loading="lazy" />
-          <span>Sessy Antony · Chottanikkara · 6 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/ml/media/`}>
-          <img src={`${base}/media/references/SURESH-EROOR-4KW-SUNWAYS-INVERTER-PANELS-WAAREE.jpeg`} alt="Suresh · Eroor · 4 kW" loading="lazy" />
-          <span>Suresh · Eroor · 4 kW</span>
-        </a>
-        <a class="apt-gallery__item" href={`${base}/ml/media/`}>
-          <img src={`${base}/media/references/DHANYA V T-THOPPUMPADY-5KW-EASTMAN-INVERTER-PANELS-ADANI.jpeg`} alt="Dhanya V.T. · Thoppumpady · 5 kW" loading="lazy" />
-          <span>Dhanya V.T. · Thoppumpady · 5 kW</span>
-        </a>
+      <div class="apt-gallery" id="apt-gallery">
+        {previewInstalls.map((item) => {
+          const loc = locationLabel(item.location, 'ml');
+          return (
+            <a class="apt-gallery__item" href={`${base}/ml/media/`}>
+              <img
+                src={`${base}/media/references/${item.img}`}
+                alt={`${item.name}, ${loc} — ${item.capacity} സോളാർ ഇൻസ്റ്റാളേഷൻ`}
+                loading="lazy"
+              />
+              <span>{item.name} · {loc} · {item.capacity}</span>
+            </a>
+          );
+        })}
       </div>
       <p class="apt-gallery__cta"><a href={`${base}/ml/media/`}>എല്ലാ ഇൻസ്റ്റലേഷനുകളും കാണുക →</a></p>
     </div>
@@ -1423,6 +1422,14 @@ const ogImage = OG.services;
 
 <script>
   import { trackEvent } from '../../lib/analytics';
+  import { INSTALLATIONS } from '../../data/installations';
+  import { initAptRooftopsSpotlight } from '../../lib/home-spotlight';
+
+  initAptRooftopsSpotlight({
+    lang: 'ml',
+    imgBase: import.meta.env.BASE_URL.replace(/\/$/, ''),
+    installations: INSTALLATIONS,
+  });
 
   document.querySelectorAll('[data-apt-faq] .accordion-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
