@@ -79,6 +79,7 @@ export const INSTALLATIONS: Installation[] = [
   { name: 'Vanaja',            location: 'Paravur',       capacity: '3 kW',  inverter: 'Solis',       panels: 'Adani',  img: 'VANAJA-NORTH-PARAVUR-3KW-SOLIS-INVERTER-PANELS-ADANI.png' },
   { name: 'Vijith Kumar',      location: 'Vazhakkala',    capacity: '5 kW',  inverter: 'Deye',        panels: 'Adani',  img: 'VIJITH KUMAR-VAZHAKKALA-5KW-DEYE-INVERTER-PANELS-ADANI.jpeg' },
   { name: 'Vinish',            location: 'Koonammavu',    capacity: '4 kW',  inverter: 'Deye',        panels: 'Adani',  img: 'VINISH-KOONAMMAVU-4KW-DEYE-INVERTER-PANELS-ADANI.png' },
+  { name: 'Vishnu Balakrishnan', location: 'Eroor',       capacity: '4 kW',  inverter: 'PVblink',     panels: 'Adani',  img: 'VISHNU BALAKRISHNAN-EROOR-4KW-PV BLINK-INVERTER-PANELS-ADANI.jpeg' },
   { name: 'Vishnu T.V.',       location: 'Mulanthuruthy', capacity: '5 kW',  inverter: 'Growatt',     panels: 'Adani',  img: 'VISHNU-TVMULANTHURUTHY5KW-GROWATT-INVERTERPANELS-ADANI.jpeg' },
   { name: 'Viswanathan',       location: 'Moothakunnam',  capacity: '3 kW',  inverter: 'Deye',        panels: 'Emmvee', img: 'VISWANATHAN-MOOTHAKUNNAM-3KW-DEYE-INVERTER-PANELS-EMMVEE.jpeg' },
 ];
