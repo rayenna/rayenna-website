@@ -19,17 +19,25 @@ export const GOOGLE_MAPS_REVIEWS_URL =
 
 /** Snapshot from Google Business Profile listing (Dec 2026). */
 export const GOOGLE_RATING = 5.0;
-export const GOOGLE_REVIEW_COUNT = 22;
+export const GOOGLE_REVIEW_COUNT = 23;
 
 /** How many review cards to show in the Home carousel. */
 export const GOOGLE_REVIEWS_DISPLAY_COUNT = 5;
 
 export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
+    author: 'Aparna C S',
+    initials: 'AC',
+    rating: 5,
+    relativeDate: '3 days ago',
+    quote:
+      'Choosing Rayenna Energy for our solar project was a wonderful experience. From the initial site inspection and system design to installation and commissioning, everything was handled with professionalism and attention to detail. The team provided proper guidance, quality components, and excellent technical support. Their transparent approach and dedication to customer satisfaction made the entire process smooth and hassle-free. I would definitely recommend Rayenna Energy to anyone looking for a reliable solar energy partner.',
+  },
+  {
     author: 'Ahamed Unni',
     initials: 'AU',
     rating: 5,
-    relativeDate: '6 days ago',
+    relativeDate: 'a week ago',
     quote:
       "I was thoroughly impressed with Rayenna's quality of work, professionalism and the support they provided throughout the project. The team was extremely helpful at every stage. The quality of the structure, the provisions they made for easy maintenance and the quality of the materials used were all top class. I am very happy with their work and will definitely recommend them.",
   },
@@ -84,7 +92,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     author: 'Angelo Thomas',
     initials: 'AT',
     rating: 5,
-    relativeDate: '5 months ago',
+    relativeDate: '6 months ago',
     quote: 'Good service & support',
   },
   {
