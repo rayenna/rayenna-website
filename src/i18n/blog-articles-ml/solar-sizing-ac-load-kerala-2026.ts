@@ -2,66 +2,67 @@ import type { BlogArticleMl } from '../blog-ml.ts';
 
 export const article: BlogArticleMl = {
   slug: 'solar-sizing-ac-load-kerala-2026',
-  title: 'AC ലോഡിന് സോളാർ വലുപ്പം: കേരള ഗ്രീഷ്മകാല ബില്ലുകൾ, peak demand, ശരിയായ system size',
+  title:
+    'AC ലോഡിന് സോളാർ വലുപ്പം: കേരളത്തിലെ വേനൽക്കാല ബിൽ, പീക്ക് ആവശ്യം, ശരിയായ സിസ്റ്റം വലുപ്പം',
   description:
-    'കേരളത്തിൽ ഗ്രീഷ്മകാലം AC-യാൽ KSEB ബിൽ spike. AC load-ന് rooftop solar എങ്ങനെ size ചെയ്യാം — 2026 payback-ും.',
+    'കേരളത്തിൽ വേനൽക്കാലത്ത് AC ഉപയോഗം കൂടുമ്പോൾ KSEB ബിൽ ഉയരുന്നു. എയർ കണ്ടീഷണർ ലോഡ്, പകൽ ഉപയോഗം, 2026-ലെ യഥാർത്ഥ പേയ്ബാക്ക് എന്നിവ നോക്കി റൂഫ്ടോപ്പ് സോളാർ എങ്ങനെ വലുപ്പം നിശ്ചയിക്കാം.',
   date: '7 ജൂൺ 2026',
   categoryKey: 'education',
   readTime: '5 മിനിറ്റ് വായന',
   related: [
-    { slug: 'solar-vs-electricity-bill-comparison', title: 'സോളാർ vs KSEB ബിൽ' },
+    { slug: 'solar-vs-electricity-bill-comparison', title: 'സോളാർ vs KSEB ബിൽ താരതമ്യം' },
     { slug: 'kseb-time-of-day-tariff-solar-2026', title: 'ടൈം-ഓഫ്-ഡേ താരിഫ്' },
-    { slug: 'how-much-does-solar-cost-in-kerala', title: 'സോളാർ ചെലവ്' },
+    { slug: 'how-much-does-solar-cost-in-kerala', title: 'കേരളത്തിൽ സോളാർ ചെലവ്' },
   ],
   sidebarHighlight: {
     icon: '🌡️',
-    title: 'Summer-ready sizing',
-    text: 'Annual average അല്ല — hottest month-ന് size ചെയ്യുക; അപ്പോഴാണ് ബിൽ hurt ചെയ്യുന്നത്.',
+    title: 'വേനലിന് തയ്യാറായ വലുപ്പം',
+    text: 'വാർഷിക ശരാശരി അല്ല — ഏറ്റവും ചൂടുള്ള മാസത്തിന് സിസ്റ്റം വലുപ്പം നിശ്ചയിക്കുക. അപ്പോഴാണ് ബിൽ ഏറ്റവും കൂടുതൽ ബുദ്ധിമുട്ടിക്കുന്നത്.',
   },
   postCta: {
-    title: 'Panels വാങ്ങുന്നതിന് മുമ്പ് AC load model ചെയ്യുക',
-    text: 'റയെന്ന actual appliance mix-ൽ നിന്ന് sizing — generic per-kW templates അല്ല.',
+    title: 'പാനലുകൾ വാങ്ങുന്നതിന് മുമ്പ് AC ലോഡ് കണക്കാക്കുക',
+    text: 'റയെന്ന എനർജി നിങ്ങളുടെ യഥാർത്ഥ ഉപകരണ മിശ്രിതത്തിൽ നിന്ന് സിസ്റ്റം വലുപ്പം നിശ്ചയിക്കുന്നു — പൊതുവായ kW ടെംപ്ലേറ്റുകളിൽ നിന്നല്ല.',
     btn: 'എന്റെ സമ്പാദ്യം കണക്കാക്കുക →',
     href: '/ml/solar-calculator/',
   },
-  content: `<p class="post-lead">ഏപ്രിൽ മുതൽ Kerala pattern: temperature up, AC long run, KSEB bill jump — two-three splits full day-ൽ often double. Rooftop solar directly targets that spike. Annual average bill-ൽ നിന്ന് size ചെയ്താൽ miss ആകും. AC load honestly എങ്ങനെ think ചെയ്യാം.</p>
+  content: `<p class="post-lead">കേരളത്തിൽ എല്ലാ ഏപ്രിലിലും ഒരേ രീതി ആവർത്തിക്കുന്നു: ചൂട് കൂടുന്നു, AC കൂടുതൽ നേരം ഓടുന്നു, KSEB ബിൽ ഉയരുന്നു — പകൽ മുഴുവൻ രണ്ടോ മൂന്നോ സ്പ്ലിറ്റ് യൂണിറ്റ് ഓടിക്കുന്ന കുടുംബങ്ങൾക്ക് പലപ്പോഴും ബിൽ ഇരട്ടിയാകും. ആ കുതിച്ചുയർച്ചയെ നേരിട്ട് ലക്ഷ്യമിടുന്ന കുറച്ച് നിക്ഷേപങ്ങളിലൊന്നാണ് റൂഫ്ടോപ്പ് സോളാർ. പക്ഷേ വാർഷിക ശരാശരി ബില്ലിൽ നിന്ന് മാത്രം വലുപ്പം നിശ്ചയിച്ചാൽ പ്രധാന കാര്യം നഷ്ടമാകും. AC ലോഡിനെ സത്യസന്ധമായി എങ്ങനെ കാണാം എന്നതാണ് ഇവിടെ.</p>
 
-<h2>AC എത്ര power?</h2>
-<p>1.5-ton inverter split compressor run-ൽ <strong>1,200–1,800 W</strong>. Two units eight hrs hot day → <strong>15–25 kWh</strong> before geyser, fridge, EV.</p>
-<p>Monsoon AC hours കുറയും; fans, indoor time baseload high. <em>Peak season</em>-ന് size — 12-month average അല്ല.</p>
+<h2>AC യഥാർത്ഥത്തിൽ എത്ര വൈദ്യുതി ഉപയോഗിക്കുന്നു?</h2>
+<p>1.5 ടൺ ഇൻവെർട്ടർ സ്പ്ലിറ്റ് AC, കംപ്രസർ ഓടുമ്പോൾ സാധാരണയായി <strong>1,200–1,800 W</strong> വലിക്കും — ബ്രോഷറിലെ 5-സ്റ്റാർ ലേബൽ വാട്ടേജ് അല്ല. ചൂടുള്ള ഒരു ദിവസം രണ്ട് യൂണിറ്റ് എട്ട് മണിക്കൂർ ഓടിച്ചാൽ, ഗീസർ, ഫ്രിഡ്ജ്, EV ചാർജിംഗ് എന്നിവയ്ക്ക് മുമ്പുതന്നെ ദൈനംദിന ഉപഭോഗത്തിൽ <strong>15–25 kWh</strong> കൂടാം.</p>
+<p>മൺസൂൺ മാസങ്ങളിൽ AC ഓടുന്ന സമയം കുറയും. പക്ഷേ ഫാനുകൾ, ഡീഹ്യൂമിഡിഫയറുകൾ, സ്കൂൾ അവധിക്കാലത്ത് വീട്ടിലിരിക്കുന്ന സമയം എന്നിവ മൂലം അടിസ്ഥാന ലോഡ് പല ഉത്തരേന്ത്യൻ സംസ്ഥാനങ്ങളേക്കാളും ഉയർന്നുതന്നെ നിൽക്കും. സോളാർ വലുപ്പം 12 മാസത്തെ ശരാശരിക്കല്ല, നിങ്ങളുടെ <em>പീക്ക് സീസണിന്</em> മതിയാകണം.</p>
 
 <div class="post-callout">
   <span class="callout-icon">❄️</span>
-  <div><strong>Daily AC energy reference</strong><p>1 × 1.5-ton, 8 hrs ≈ <strong>8–12 kWh</strong>. 2 × AC, 10 hrs ≈ <strong>18–28 kWh</strong>. 3+ AC villa <strong>35+ kWh/day</strong> peak-ിൽ.</p></div>
+  <div><strong>പെട്ടെന്നുള്ള കണക്ക്: ദൈനംദിന AC ഊർജം</strong><p>1 × 1.5 ടൺ AC, ദിവസം 8 മണിക്കൂർ ≈ <strong>8–12 kWh</strong>. 2 × AC, മൊത്തം 10 മണിക്കൂർ ≈ <strong>18–28 kWh</strong>. വലിയ വീട്ടിലെ 3 × AC പീക്ക് വേനലിൽ <strong>ദിവസം 35 kWh</strong> കവിയാം.</p></div>
 </div>
 
-<h2>AC count by typical size</h2>
+<h2>AC എണ്ണമനുസരിച്ച് സാധാരണ സിസ്റ്റം വലുപ്പം</h2>
 <div class="cost-table">
-  <div class="cost-row cost-row--header"><span>Profile</span><span>Solar size</span><span>Notes</span></div>
-  <div class="cost-row"><span>1 AC + standard</span><span>3–4 kW</span><span>₹3,000–4,500/month bill</span></div>
-  <div class="cost-row"><span>2 AC + geyser</span><span>4–6 kW</span><span>Common family home</span></div>
-  <div class="cost-row"><span>3+ AC / villa</span><span>6–10 kW</span><span>Roof; GSC above 10 kW</span></div>
-  <div class="cost-row"><span>AC mostly night</span><span>Storage or upsize</span><span>Banking limits</span></div>
+  <div class="cost-row cost-row--header"><span>വീട്ടിലെ അവസ്ഥ</span><span>സൂചക സോളാർ വലുപ്പം</span><span>കുറിപ്പ്</span></div>
+  <div class="cost-row"><span>1 AC + സാധാരണ ലോഡ്</span><span>3–4 kW</span><span>പലപ്പോഴും പ്രതിമാസം ₹3,000–4,500 ബില്ലുമായി പൊരുത്തപ്പെടും</span></div>
+  <div class="cost-row"><span>2 AC + ഗീസർ</span><span>4–6 kW</span><span>കേരളത്തിലെ ഏറ്റവും സാധാരണ കുടുംബ വീട്</span></div>
+  <div class="cost-row"><span>3+ AC / വില്ല</span><span>6–10 kW</span><span>മേൽക്കൂര വിസ്തീർണവും 10 kW-ന് മുകളിലുള്ള നിയമങ്ങളും പരിശോധിക്കുക</span></div>
+  <div class="cost-row"><span>AC പ്രധാനമായും രാത്രി</span><span>സ്റ്റോറേജ് ചേർക്കുക അല്ലെങ്കിൽ വലുപ്പം കൂട്ടുക</span><span>ബാങ്കിംഗ് പരിധി എക്സ്പോർട്ട് മൂല്യം കുറയ്ക്കുന്നു</span></div>
 </div>
 
-<h2>Daytime vs night AC</h2>
-<p>WFH / retirees — solar hours AC → excellent self-use. Office-goers bedroom 6 pm+ → banking capped KSERC 2026.</p>
-<p>Evening-heavy: larger system, 5–10 kWh battery, or pre-cool before sunset. Wrong answer: <em>when</em> you run AC ignore ചെയ്യുക.</p>
+<h2>പകൽ ACയും രാത്രി ACയും — സോളാർ മൂല്യം എന്തുകൊണ്ട് മാറുന്നു</h2>
+<p>വീട്ടിൽ നിന്ന് ജോലി ചെയ്യുന്നവരോ വിരമിച്ചവരോ ഉള്ള കുടുംബങ്ങൾ പലപ്പോഴും സോളാർ സമയത്ത് AC ഓടിക്കും — സ്വയം ഉപയോഗത്തിന് ഇത് വളരെ നല്ലതാണ്. ഓഫീസിൽ പോകുന്നവർ കിടപ്പുമുറി സന്ധ്യ 6 മണിക്ക് ശേഷം മാത്രം തണുപ്പിക്കുമ്പോൾ ഗ്രിഡ് ബാങ്കിംഗിനെ കൂടുതൽ ആശ്രയിക്കും. KSERC-യുടെ 2026 നിയമപ്രകാരം പീക്ക് സമയത്ത് ആ ബാങ്കിംഗ് ഇപ്പോൾ പരിമിതമാണ്.</p>
+<p>നിങ്ങളുടെ AC ലോഡ് പ്രധാനമായും വൈകുന്നേരമാണെങ്കിൽ, ഇൻസ്റ്റാളറുമായി മൂന്ന് മാർഗങ്ങൾ ചർച്ച ചെയ്യുക: അല്പം വലിയ സിസ്റ്റം, 5–10 kWh ബാറ്ററി സ്റ്റോറേജ്, അല്ലെങ്കിൽ സൂര്യാസ്തമയത്തിന് മുമ്പ് മുറി മുൻകൂട്ടി തണുപ്പിക്കൽ. എല്ലാവർക്കും ഒരേ ഉത്തരമില്ല — പക്ഷേ ഒരു തെറ്റായ ഉത്തരമുണ്ട്: AC എപ്പോൾ ഓടിക്കുന്നു എന്നത് അവഗണിക്കുക.</p>
 
-<h2>Inverter AC, star rating</h2>
+<h2>ഇൻവെർട്ടർ AC, സ്റ്റാർ റേറ്റിംഗ്, സോളാർ</h2>
 <ul class="post-list">
-  <li><strong>Inverter AC</strong> — average draw smooth; solar match better.</li>
-  <li><strong>5-star</strong> helps; humidity real runtimes longer than lab.</li>
-  <li><strong>Sealing</strong> — leaks fix before panel upsize.</li>
-  <li><a href="/ml/solar-calculator/">Calculator</a> — AC count + hours.</li>
+  <li><strong>ഇൻവെർട്ടർ AC</strong> — കംപ്രസർ എപ്പോഴും മുഴുവൻ ശേഷിയിൽ ഓടുന്നില്ല; ശരാശരി ഉപയോഗം കുറയുകയും സോളാറുമായുള്ള പൊരുത്തം മെച്ചപ്പെടുകയും ചെയ്യും.</li>
+  <li><strong>5-സ്റ്റാർ റേറ്റിംഗ്</strong> സഹായിക്കും, പക്ഷേ കേരളത്തിലെ യഥാർത്ഥ ഈർപ്പം ലാബ് പരീക്ഷണത്തേക്കാൾ AC ഓടുന്ന സമയം നീട്ടും.</li>
+  <li><strong>മുറിയുടെ അടച്ചുപൂട്ടലും ഇൻസുലേഷനും</strong> — ഏതെങ്കിലും പാനൽ അപ്‌ഗ്രേഡിനോളം തന്നെ ആവശ്യമായ kW കുറയ്ക്കും. സോളാർ വലുതാക്കുന്നതിന് മുമ്പ് ചോർച്ചകൾ പരിഹരിക്കുക.</li>
+  <li>ക്വോട്ട് ചോദിക്കുന്നതിന് മുമ്പ് AC എണ്ണവും ദൈനംദിന മണിക്കൂറുകളും കണക്കാക്കാൻ ഞങ്ങളുടെ <a href="/ml/solar-calculator/">സോളാർ കാൽക്കുലേറ്റർ</a> ഉപയോഗിക്കുക.</li>
 </ul>
 
-<h2>Payback</h2>
-<p>Well-sized AC system Kerala <strong>5–7 years</strong> after subsidy; daytime self-use high-ആ면 faster. Oversize cost only; undersize peak summer grid AC bill.</p>
+<h2>ശരിയായ വലുപ്പമാണെങ്കിൽ പേയ്ബാക്ക് ഇപ്പോഴും ഫലിക്കും</h2>
+<p>കേരളത്തിൽ AC ലക്ഷ്യമിട്ട് ശരിയായി വലുപ്പം നിശ്ചയിച്ച സിസ്റ്റം, PM സൂര്യ ഘർ സബ്സിഡിക്ക് ശേഷം സാധാരണയായി <strong>5–7 വർഷം</strong> കൊണ്ട് ചെലവ് തിരികെ നൽകും. പകൽ സ്വയം ഉപയോഗം കൂടുതലാണെങ്കിൽ തിരിച്ചടവ് വേഗത്തിലാകും. വലുപ്പം അധികമായി കൂട്ടിയാൽ പേയ്ബാക്ക് വേഗത്തിലാകാതെ ചെലവ് മാത്രം കൂടും. ചെറുതാക്കിയാൽ എല്ലാ വേനലിലും പീക്ക് AC ബിൽ ഗ്രിഡിൽ നിന്ന് അടയ്ക്കേണ്ടിവരും.</p>
 
 <div class="post-cta">
-  <h3>Panels-ന് മുമ്പ് AC load model</h3>
-  <p>റയെന്ന actual appliances-ൽ നിന്ന് sizing.</p>
+  <h3>പാനലുകൾ വാങ്ങുന്നതിന് മുമ്പ് നിങ്ങളുടെ AC ലോഡ് കണക്കാക്കുക</h3>
+  <p>റയെന്ന എനർജി നിങ്ങളുടെ യഥാർത്ഥ ഉപകരണ മിശ്രിതത്തിൽ നിന്ന് സിസ്റ്റം വലുപ്പം നിശ്ചയിക്കുന്നു — പൊതുവായ kW ടെംപ്ലേറ്റുകളിൽ നിന്നല്ല.</p>
   <div class="post-cta__actions">
     <a href="/ml/solar-calculator/" class="btn btn-primary">എന്റെ സമ്പാദ്യം കണക്കാക്കുക →</a>
     <a href="/ml/contact/" class="btn btn-cta-secondary">സൗജന്യ സൈറ്റ് സർവേ ബുക്ക് ചെയ്യുക</a>
