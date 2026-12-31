@@ -1,0 +1,166 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogPostEndCta from '../../components/BlogPostEndCta.astro';
+import BlogPostResourceLinks from '../../components/BlogPostResourceLinks.astro';
+import BlogUpdatedNote from '../../components/BlogUpdatedNote.astro';
+import { blogUiEn } from '../../i18n/blog-ui';
+import { ogForBlogSlug } from '../../i18n/og-images';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const post = {
+  title: 'PM Surya Ghar Reopens on 4 January 2027 — What Kerala Homes Must Do in the First Week',
+  date: '31 December 2026',
+  category: 'Government Schemes',
+  readTime: '6 min read',
+  author: 'Rayenna Energy Team',
+};
+---
+<Layout
+  title={`${post.title} — Rayenna Energy Blog`}
+  description="PM Surya Ghar applications reopen on 4 January 2027 with tighter 7-day and 30-day rules. What Kerala homeowners should prepare before the portal opens."
+  ogImage={ogForBlogSlug('pm-surya-ghar-reopen-january-2027')}
+>
+
+  <section class="post-hero">
+    <div class="container post-hero__inner">
+      <a href={`${base}/blog/`} class="back-link">← Back to Blog</a>
+      <div class="post-meta"><span class="post-category">{post.category}</span><span>·</span><span>{post.readTime}</span><span>·</span><span>{post.date}</span></div>
+      <h1 class="post-hero__title">{post.title}</h1>
+      <div class="post-author"><div class="author-avatar">☀</div><div><strong>{post.author}</strong><span>Rayenna Energy, Kochi</span></div></div>
+    </div>
+    <div class="post-hero__wave"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f8f9fa"/></svg></div>
+  </section>
+
+  <section style="padding:var(--section-padding); background:var(--color-light)">
+    <div class="container post-layout">
+
+      <article class="post-content">
+        <BlogUpdatedNote date={post.date} />
+
+        <p class="post-lead">PM Surya Ghar hit its one-crore application ceiling in December, and MNRE paused fresh household registrations. The national portal is set to reopen at <strong>4:00 pm on 4 January 2027</strong> — with shorter clocks, a vendor cap, and a hard subsidy deadline of <strong>31 March 2027</strong>. Kerala families who wait to “see how January goes” can lose the slot before the survey even starts.</p>
+
+        <h2>Why the Portal Closed, and What Reopens</h2>
+        <p>The scheme still offers Central Financial Assistance of <strong>₹30,000 for 1 kW, ₹60,000 for 2 kW, and ₹78,000 for 3 kW and above</strong>. What changed is capacity on the portal. After applications reached the one-crore target, MNRE stopped taking new non-ULA household applications. Stagnant files were archived from late November so genuine applicants could return.</p>
+        <p>Kerala remains one of the busiest rooftop states. A reading of the national portal on <strong>31 December 2026</strong> showed about <strong>4.94 lakh systems installed</strong> from about <strong>5.41 lakh applications</strong>, with capacity near <strong>1.90 GW</strong>. The application count fell from the day before as stalled files were archived. Demand is not the problem. Completing the file on time is.</p>
+
+        <div class="post-callout">
+          <span class="callout-icon">📅</span>
+          <div><strong>4 January, 4:00 pm is a start time, not a grace period</strong><p>MNRE has said fresh registrations reopen at 4:00 pm on 4 January 2027, and that reopening and archiving will continue after that. Rely on <em>pmsuryaghar.gov.in</em> for the slot count. Have Aadhaar-linked documents, the electricity consumer number, and a chosen vendor ready before the portal opens.</p></div>
+        </div>
+
+        <h2>The New Clocks That Archive Slow Applications</h2>
+        <div class="cost-table">
+          <div class="cost-row cost-row--header"><span>Step</span><span>Deadline from 22 Dec 2026</span><span>If you miss it</span></div>
+          <div class="cost-row"><span>Choose a vendor</span><span>Within 7 days of applying</span><span>Application can be archived</span></div>
+          <div class="cost-row"><span>Vendor uploads agreement</span><span>Within 7 days of selection</span><span>File stalls; weekly archive</span></div>
+          <div class="cost-row"><span>Non-loan installation</span><span>Within 30 days of vendor selection</span><span>Archived; reapply as fresh</span></div>
+          <div class="cost-row"><span>Loan via JanSamarth</span><span>Apply within 7 days of the portal application; bank decides in 15</span><span>Rejected loans are archived</span></div>
+          <div class="cost-row"><span>Subsidy eligibility</span><span>Install and upload by 31 Mar 2027</span><span>No CFA after the scheme date</span></div>
+        </div>
+        <p>Changing vendor does not reset the clock. Resident welfare associations and group housing societies get more time to choose a vendor, but they still must submit installation details by 31 March 2027 to claim subsidy. See our <a href={`${base}/blog/apartments-solar-kerala/`}>apartment solar guide</a> if the roof is shared.</p>
+
+        <h2>Vendor Rules That Affect Who You Can Pick</h2>
+        <ul class="post-list">
+          <li><strong>25% active-file cap</strong> — a vendor cannot hold more active applications than 25% of installations already completed on the portal.</li>
+          <li><strong>Loan-delay bar</strong> — if more than 5% of a vendor’s files have a disbursed loan but no installation, that vendor cannot take fresh work until the backlog clears.</li>
+          <li><strong>Zero-install vendors</strong> — vendors with no completed installation on the portal cannot accept further applications.</li>
+          <li><strong>No new vendor registration</strong> — MNRE halted new registrations and re-registrations from 22 December 2026. Choose from vendors already on the portal.</li>
+        </ul>
+
+        <h2>What Kerala Homeowners Should Do Before 4 January</h2>
+        <ul class="post-list">
+          <li><strong>Finish the site survey now</strong> — shade, roof type, and sanctioned load decide kW. Our <a href={`${base}/solar-calculator/`}>solar calculator</a> is a first pass; the survey is the real one.</li>
+          <li><strong>Pick the vendor before you apply</strong> — the seven-day selection window is too short to start comparing quotes after registration.</li>
+          <li><strong>Decide loan or self-fund</strong> — JanSamarth has its own seven-day clock. SBI and other banks saw heavy rooftop-loan demand in December.</li>
+          <li><strong>Ask about ALMM List-II cells</strong> — from 1 January 2027, net-metering projects commissioned after 31 December 2026 generally need List-II compliant cells. Read the <a href={`${base}/blog/almm-list-ii-from-january-2027/`}>January ALMM note</a>.</li>
+          <li><strong>Do not treat an archived file as queued</strong> — a re-submitted application is a fresh application, with a new date.</li>
+        </ul>
+
+        <h2>Bottom Line</h2>
+        <p>The ₹78,000 subsidy is still on the table. The January window is not. Households that arrive on 4 January with documents, a vendor, and a roof plan can move. Households that register first and plan later risk the weekly archive. Rayenna handles the portal file, ekiran steps, and installation so the seven-day and 30-day clocks do not run out on paperwork.</p>
+
+        <div class="post-cta">
+          <h3>Prepare Your PM Surya Ghar File Before the Portal Opens</h3>
+          <p>Rayenna Energy is an MNRE-empanelled installer. We size the system, lock the vendor steps, and keep the January timeline visible.</p>
+          <div class="post-cta__actions">
+            <a href={`${base}/contact/`} class="btn btn-primary">Book a Free Site Survey →</a>
+            <a href={`${base}/solar-calculator/`} class="btn btn-cta-secondary">{blogUiEn.calcSecondary}</a>
+          </div>
+        </div>
+      <BlogPostResourceLinks />
+
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Get a Free Quote</h4>
+          <p>Talk to our solar experts. No obligation, no pressure.</p>
+          <a href={`${base}/contact/`} class="btn btn-primary" style="width:100%; justify-content:center; margin-top:16px">Request Consultation</a>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <ul class="sidebar-links">
+            <li><a href={`${base}/blog/almm-list-ii-from-january-2027/`}>ALMM List-II from January 2027 →</a></li>
+            <li><a href={`${base}/blog/pm-surya-ghar-subsidy-guide/`}>PM Surya Ghar Subsidy Guide →</a></li>
+            <li><a href={`${base}/blog/pm-surya-ghar-vendor-ban-2026/`}>Choosing an Installer →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-card sidebar-card--cta">
+          <div style="font-size:3rem; margin-bottom:12px">🗓️</div>
+          <strong>Portal opens 4 January</strong>
+          <p>Seven days to choose a vendor. Thirty days to finish a non-loan install. Subsidy files close 31 March 2027.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <BlogPostEndCta />
+
+</Layout>
+<style>
+.post-hero { background: linear-gradient(135deg, #27324f 0%, #3a4a6b 100%); padding: 120px 0 80px; position: relative; }
+.post-hero__inner { max-width: 860px; }
+.back-link { display: inline-block; color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 20px; transition: color var(--transition); }
+.back-link:hover { color: var(--color-primary); }
+.post-meta { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 16px; flex-wrap: wrap; }
+.post-category { background: var(--color-primary); color: white; padding: 3px 10px; border-radius: 50px; font-size: 0.75rem; font-family: var(--font-heading); font-weight: 700; }
+.post-hero__title { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; color: white; line-height: 1.25; margin-bottom: 24px; }
+.post-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar { width: 44px; height: 44px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.post-author strong { display: block; color: white; font-family: var(--font-heading); }
+.post-author span { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+.post-hero__wave { position: absolute; bottom: 0; left: 0; right: 0; line-height: 0; }
+.post-hero__wave svg { width: 100%; display: block; }
+.post-layout { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
+.post-content { background: white; border-radius: var(--radius-md); padding: 48px; box-shadow: var(--shadow-sm); }
+.post-lead { font-size: 1.1rem; color: var(--color-text); line-height: 1.8; margin-bottom: 32px; border-left: 4px solid var(--color-primary); padding-left: 20px; }
+.post-content h2 { font-family: var(--font-heading); font-weight: 600; color: var(--color-secondary); font-size: 1.4rem; margin: 32px 0 16px; }
+.post-content p { color: var(--color-text-muted); line-height: 1.8; margin-bottom: 16px; }
+.post-content a:not(.btn) { color: var(--color-primary); font-weight: 600; }
+.cost-table { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--color-border); margin: 20px 0 28px; }
+.cost-row { display: grid; grid-template-columns: 1.2fr 1.4fr 1.4fr; }
+.cost-row span { padding: 12px 16px; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted); }
+.cost-row--header span { background: var(--color-secondary); color: white; font-family: var(--font-heading); font-weight: 700; }
+.cost-row:not(.cost-row--header):nth-child(even) span { background: var(--color-light); }
+.post-callout { display: flex; gap: 16px; align-items: flex-start; background: var(--color-primary-light); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 20px; margin: 24px 0; }
+.callout-icon { font-size: 1.5rem; flex-shrink: 0; }
+.post-callout strong { display: block; font-family: var(--font-heading); color: var(--color-secondary); margin-bottom: 6px; }
+.post-callout p { font-size: 0.9rem; color: var(--color-text); margin: 0; }
+.post-list { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.post-list li { padding-left: 20px; position: relative; color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7; }
+.post-list li::before { content: '→'; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
+.post-cta { background: linear-gradient(135deg, var(--color-navy), #3a4a6b); border-radius: var(--radius-md); padding: 32px; margin-top: 40px; text-align: center; }
+.post-cta h3 { font-family: var(--font-heading); font-weight: 600; color: white; margin-bottom: 10px; }
+.post-cta p { color: rgba(255,255,255,0.7); margin-bottom: 20px; }
+.post-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 88px; }
+.sidebar-card { background: white; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); }
+.sidebar-card h4 { font-family: var(--font-heading); font-weight: 700; color: var(--color-secondary); margin-bottom: 10px; }
+.sidebar-card p { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.6; }
+.sidebar-card--cta { background: var(--color-primary-light); text-align: center; }
+.sidebar-card--cta strong { display: block; font-family: var(--font-heading); color: var(--color-secondary); font-size: 1.1rem; margin-bottom: 8px; }
+.sidebar-links { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.sidebar-links a { font-size: 0.88rem; color: var(--color-primary); font-weight: 600; }
+.sidebar-links a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .post-layout { grid-template-columns: 1fr; } .post-sidebar { position: static; } .cost-row { grid-template-columns: 1fr 1fr; } .cost-row span:nth-child(3) { display: none; } .cost-row--header span:nth-child(3) { display: none; } }
+@media (max-width: 600px) { .post-content { padding: 24px; } }
+</style>

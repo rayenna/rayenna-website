@@ -7,6 +7,10 @@ import { OG } from '../../i18n/og-images';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const posts = [
+  { slug: 'pm-surya-ghar-reopen-january-2027', title: 'PM Surya Ghar Reopens on 4 January 2027 — What Kerala Homes Must Do in the First Week', excerpt: 'The portal reopens at 4 pm on 4 January with 7-day and 30-day clocks. What Kerala homes should prepare before the subsidy slot opens.', date: '31 December 2026', category: 'Government Schemes', readTime: '6 min read' },
+  { slug: 'almm-list-ii-from-january-2027', title: 'ALMM List-II Applies from 1 January 2027 — No Blanket Extension for Kerala Rooftop Solar', excerpt: 'MNRE kept the 31 December 2026 cell deadline. What unfinished net-metering jobs can still claim, and what January quotes must name.', date: '31 December 2026', category: 'Government Schemes', readTime: '6 min read' },
+  { slug: 'kseb-battery-storage-substations-2026', title: 'KSEB Plans Batteries at 50 Substations — What Grid Storage Means for Kerala Rooftop Homes', excerpt: 'KSEB gave in-principle approval for 250 MW / 500 MWh of storage at 50 substations. What that changes for a rooftop home — and what it does not.', date: '31 December 2026', category: 'Analysis', readTime: '5 min read' },
+  { slug: 'kerala-solar-surplus-settlement-2026', title: 'Kerala Solar Owners Are Still Waiting for Surplus Payment — What the Court Stay Means', excerpt: 'The Assembly said 2025–26 banked-unit settlement was unpaid while the 2025 KSERC rules stay in court. What rooftop owners should keep and check.', date: '31 December 2026', category: 'Government Schemes', readTime: '6 min read' },
   { slug: 'shade-trees-kerala-rooftop-solar-2026', title: 'Coconut Trees, Neighbour Walls, Water Tanks: Why Shade Shrinks Kerala Solar More Than Cheap Panels', excerpt: 'Shade from coconut trees, neighbouring buildings, and water tanks can wipe more kWh than a cheaper panel brand. How to map usable Kerala roof before you buy.', date: '29 October 2026', category: 'Education', readTime: '6 min read' },
   { slug: 'solar-app-vs-kseb-bill-kerala-2026', title: 'Your Solar App Shows 20 Units. Your KSEB Bill Didn’t Drop by 20. Here’s Why', excerpt: 'Inverter apps count generation. KSEB bills count rupees after self-use, export, slabs, and fixed charges. How to read both numbers in 2026.', date: '29 October 2026', category: 'Analysis', readTime: '6 min read' },
   { slug: 'topcon-vs-perc-kerala-2026', title: 'TOPCon vs PERC in Kerala 2026: Why Hot Roofs and Monsoon Skies Favour N-Type', excerpt: 'N-Type TOPCon vs PERC for Kerala rooftops: heat, monsoon low light, ALMM-listed Indian modules, and when the modest premium is worth it.', date: '29 October 2026', category: 'Buying Guide', readTime: '6 min read' },
@@ -134,12 +138,12 @@ const articleCountHint = `${posts.length} expert articles`;
           <span class="read-time">{featured.readTime}</span>
         </div>
         <h2 class="featured-card__title">
-          <a href={`${base}/blog/${featured.slug}`}>{featured.title}</a>
+          <a href={`${base}/blog/${featured.slug}/`}>{featured.title}</a>
         </h2>
         <p class="featured-card__excerpt">{featured.excerpt}</p>
         <div class="featured-card__footer">
           <span class="post-date">{featured.date}</span>
-          <a href={`${base}/blog/${featured.slug}`} class="read-more-link">
+          <a href={`${base}/blog/${featured.slug}/`} class="read-more-link">
             Read Article
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -159,12 +163,12 @@ const articleCountHint = `${posts.length} expert articles`;
                 <span class="read-time">{post.readTime}</span>
               </div>
               <h2 class="post-title">
-                <a href={`${base}/blog/${post.slug}`}>{post.title}</a>
+                <a href={`${base}/blog/${post.slug}/`}>{post.title}</a>
               </h2>
               <p class="post-excerpt">{post.excerpt}</p>
               <div class="post-footer">
                 <span class="post-date">{post.date}</span>
-                <a href={`${base}/blog/${post.slug}`} class="read-more-link">
+                <a href={`${base}/blog/${post.slug}/`} class="read-more-link">
                   Read
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>

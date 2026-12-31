@@ -1,4 +1,8 @@
 import type { BlogArticleMl } from '../blog-ml.ts';
+import { article as pmSuryaGharReopenJanuary2027 } from './pm-surya-ghar-reopen-january-2027.ts';
+import { article as almmListIiFromJanuary2027 } from './almm-list-ii-from-january-2027.ts';
+import { article as ksebBatteryStorageSubstations2026 } from './kseb-battery-storage-substations-2026.ts';
+import { article as keralaSolarSurplusSettlement2026 } from './kerala-solar-surplus-settlement-2026.ts';
 import { article as shadeTreesKeralaRooftopSolar2026 } from './shade-trees-kerala-rooftop-solar-2026.ts';
 import { article as solarAppVsKsebBillKerala2026 } from './solar-app-vs-kseb-bill-kerala-2026.ts';
 import { article as topconVsPercKerala2026 } from './topcon-vs-perc-kerala-2026.ts';
@@ -39,6 +43,10 @@ import { article as netMeteringExplained } from './net-metering-explained.ts';
 
 /** Malayalam blog articles — newest first (matches English blog index order). */
 export const blogArticlesMl: BlogArticleMl[] = [
+  pmSuryaGharReopenJanuary2027,
+  almmListIiFromJanuary2027,
+  ksebBatteryStorageSubstations2026,
+  keralaSolarSurplusSettlement2026,
   shadeTreesKeralaRooftopSolar2026,
   solarAppVsKsebBillKerala2026,
   topconVsPercKerala2026,

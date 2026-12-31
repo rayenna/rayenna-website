@@ -2,11 +2,15 @@
 export type BlogSchemaDates = { published: string; modified: string };
 
 export const BLOG_SCHEMA_DATES: Record<string, BlogSchemaDates> = {
+  'pm-surya-ghar-reopen-january-2027': { published: '2026-12-31', modified: '2026-12-31' },
+  'almm-list-ii-from-january-2027': { published: '2026-12-31', modified: '2026-12-31' },
+  'kseb-battery-storage-substations-2026': { published: '2026-12-31', modified: '2026-12-31' },
+  'kerala-solar-surplus-settlement-2026': { published: '2026-12-31', modified: '2026-12-31' },
   'shade-trees-kerala-rooftop-solar-2026': { published: '2026-10-29', modified: '2026-10-29' },
   'solar-app-vs-kseb-bill-kerala-2026': { published: '2026-10-29', modified: '2026-10-29' },
   'topcon-vs-perc-kerala-2026': { published: '2026-10-29', modified: '2026-10-29' },
   'pm-surya-ghar-vendor-ban-2026': { published: '2026-09-12', modified: '2026-09-12' },
-  'almm-list-ii-exemption-december-2026': { published: '2026-09-12', modified: '2026-09-12' },
+  'almm-list-ii-exemption-december-2026': { published: '2026-09-12', modified: '2026-12-31' },
   'kerala-rooftop-solar-1282-mw-2026': { published: '2026-09-12', modified: '2026-09-12' },
   'kerala-zero-bill-rooftop-solar-2026': { published: '2026-07-24', modified: '2026-07-24' },
   'why-kerala-load-shedding-despite-solar-2026': { published: '2026-07-24', modified: '2026-07-24' },
