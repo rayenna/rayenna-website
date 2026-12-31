@@ -9,11 +9,12 @@ interface Props {
 
 const { date, lang = 'en' } = Astro.props;
 const ui = blogUiForLang(lang);
-const displayDate = date.replace(/^Updated\s+/i, '').trim();
+const displayDate = date.replace(/^Updated\s+/i, '').replace(/^അപ്ഡേറ്റ്\s+/, '').trim();
+const prefix = lang === 'ml' ? 'അപ്ഡേറ്റ്' : 'Updated';
 ---
 
 <p class="post-updated-note">
-  <strong>{date.startsWith('Updated') || date.includes('അപ്ഡേറ്റ്') ? date : `Updated ${displayDate}`}:</strong>{' '}
+  <strong>{date.startsWith('Updated') || date.includes('അപ്ഡേറ്റ്') ? date : `${prefix} ${displayDate}`}:</strong>{' '}
   {ui.updatedNoteSuffix}
 </p>
 

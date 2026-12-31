@@ -2,66 +2,68 @@ import type { BlogArticleMl } from '../blog-ml.ts';
 
 export const article: BlogArticleMl = {
   slug: 'ev-solar-home-charging-kerala-2026',
-  title: 'EV + സോളാർ വീട്ടിൽ: ഇലക്ട്രിക് വാഹന ചാർജിംഗിന് റൂഫ്ടോപ്പ് സിസ്റ്റം എങ്ങനെ വലുപ്പം നിശ്ചയിക്കാം',
+  title:
+    'വീട്ടിൽ EVയും സോളാറും: ഇലക്ട്രിക് വാഹനം ചാർജ് ചെയ്യാൻ കേരളത്തിൽ റൂഫ്ടോപ്പ് സിസ്റ്റം എങ്ങനെ വലുപ്പം നിശ്ചയിക്കാം',
   description:
-    'കേരളത്തിൽ വീട്ടിൽ EV ചാർജ് ചെയ്യാൻ പ്ലാൻ ചെയ്യുന്നോ? വാൾ-ബോക്സ് ലോഡ്, പകൽ ചാർജിംഗ്, നെറ്റ് മീറ്ററിംഗ്, PM സൂര്യ ഘർ സബ്സിഡി — 2026 ഗൈഡ്.',
+    'കേരളത്തിൽ വീട്ടിൽ EV ചാർജ് ചെയ്യാൻ പദ്ധതിയിടുന്നുണ്ടോ? വാൾ ബോക്സ് ലോഡ്, പകൽ ചാർജിംഗ്, നെറ്റ് മീറ്ററിംഗ് പരിധി, PM സൂര്യ ഘർ സബ്സിഡി — 2026-ലെ വ്യക്തമായ ഗൈഡ്.',
   date: '7 ജൂൺ 2026',
   categoryKey: 'buying',
   readTime: '6 മിനിറ്റ് വായന',
   related: [
     { slug: 'kseb-time-of-day-tariff-solar-2026', title: 'ടൈം-ഓഫ്-ഡേ താരിഫും സോളാറും' },
-    { slug: 'solar-battery-storage-kerala-2026', title: 'സോളാർ + ബാറ്ററി' },
+    { slug: 'solar-battery-storage-kerala-2026', title: 'സോളാർ + ബാറ്ററി സ്റ്റോറേജ്' },
     { slug: 'how-much-does-solar-cost-in-kerala', title: 'കേരളത്തിൽ സോളാർ ചെലവ്' },
   ],
   sidebarHighlight: {
     icon: '🚗',
-    title: 'Smart charge',
-    text: 'പകൽ സോളാറിൽ ചാർജ് — peak tariff-ും banking limit-ും ഒഴിവാക്കി ഏറ്റവും low-cost km.',
+    title: 'ബുദ്ധിപൂർവ്വം ചാർജ് ചെയ്യുക',
+    text: 'പകൽ സോളാറിൽ ചാർജ് ചെയ്യുന്നത് പീക്ക് താരിഫും ബാങ്കിംഗ് പരിധിയും ഒഴിവാക്കുന്നു — നിങ്ങൾ ഓടിക്കുന്ന ഏറ്റവും കുറഞ്ഞ ചെലവിലുള്ള കിലോമീറ്റർ.',
   },
   postCta: {
-    title: 'വീടും EV-യും ഒരുമിച്ച് size ചെയ്യുക',
-    text: 'റയെന്ന എനർജി MNRE-അംഗീകൃത, ALMM-അനുയോജ്യ, honest EV load modelling.',
+    title: 'വീടിനും EV-ക്കും ഒരുമിച്ച് സോളാർ വലുപ്പം',
+    text: 'റയെന്ന എനർജി കേരളത്തിലുടനീളം സംയോജിത സിസ്റ്റങ്ങൾ ഡിസൈൻ ചെയ്യുന്നു — PM സൂര്യ ഘർ എംപാനൽഡ്, ALMM അനുസൃതം, EV ലോഡ് സത്യസന്ധമായി കണക്കാക്കി.',
     btn: 'സോളാർ കാൽക്കുലേറ്റർ →',
     href: '/ml/solar-calculator/',
   },
-  content: `<p class="post-lead">FY26-ൽ ഇന്ത്യയിൽ EV വിൽപ്പന 2 million കടന്നു. കേരളത്തിലെ ചെറിയ commute, ഉയർന്ന KSEB ബിൽ — home charging attractive- ആക്കുന്നു. ഞങ്ങൾ weekly കേൾക്കുന്ന ചോദ്യം: <em>"EV വാങ്ങുന്നു — എത്ര extra solar?"</em> 2026-നുള്ള clear answer.</p>
+  content: `<p class="post-lead">ഇന്ത്യയിൽ ഇലക്ട്രിക് വാഹന വിൽപ്പന 2025–26 സാമ്പത്തിക വർഷത്തിൽ 20 ലക്ഷം കടന്നു. കേരളത്തിലെ ഇടുങ്ങിയ റോഡുകൾ, ചെറിയ ദൂര യാത്രകൾ, ഉയരുന്ന KSEB ബിൽ — ഇവ വീട്ടിൽ ചാർജ് ചെയ്യുന്നത് പ്രത്യേകം ആകർഷകമാക്കുന്നു. ഞങ്ങൾ എല്ലാ ആഴ്ചയും കേൾക്കുന്ന ചോദ്യം ഇതാണ്: <em>"ഞാൻ EV വാങ്ങുന്നു — എനിക്ക് എത്ര കൂടുതൽ സോളാർ വേണം?"</em> 2026-നുള്ള വ്യക്തമായ, കണക്കുകളോടെയുള്ള മറുപടി ഇതാ.</p>
 
-<h2>EV load sizing എങ്ങനെ മാറ്റുന്നു</h2>
-<p>Typical commute <strong>8–15 kWh/day</strong>. 3.3 kW wall box-ൽ 4 hrs charge ≈ extra 1.5-ton AC load — often രാത്രി, panels produce ചെയ്യുമ്പോൾ അല്ല.</p>
-<p>KSERC 2026 rules-ൽ daytime export, peak evening draw increasingly constrained. Sunset-ന് ശേഷം charge — storage/shift ഇല്ലെങ്കിൽ banking benefit കുറയും.</p>
+<h2>EV ലോഡ് സോളാർ വലുപ്പം എന്തുകൊണ്ട് മാറ്റുന്നു</h2>
+<p>കേരളത്തിലെ സാധാരണ യാത്ര, വാഹനത്തിന്റെ കാര്യക്ഷമതയും ദൂരവും അനുസരിച്ച് <strong>ദിവസം 8–15 kWh</strong> കൂട്ടിച്ചേർക്കും. 3.3 kW വീട്ടിലെ വാൾ ബോക്സിൽ നാല് മണിക്കൂർ ചാർജ് ചെയ്താൽ, അധിക ഒരു 1.5 ടൺ AC ഓടിക്കുന്നതിന് ഏകദേശം തുല്യമായ ലോഡാണ് — പക്ഷേ പലപ്പോഴും രാത്രിയിൽ, പാനലുകൾ ഉത്പാദിപ്പിക്കാത്ത സമയത്ത്.</p>
+<p>KSERC-യുടെ 2026 നെറ്റ് മീറ്ററിംഗ് നിയമപ്രകാരം, പകൽ സോളാർ ഗ്രിഡിലേക്ക് കയറ്റി വൈകുന്നേരം പീക്ക് സമയത്ത് തിരികെ എടുക്കുന്നത് കൂടുതൽ നിയന്ത്രിതമാണ്. ലോഡ് മാറ്റാതെയോ ബാറ്ററി സ്റ്റോറേജ് ചേർക്കാതെയോ സന്ധ്യ 6 മണിക്ക് ശേഷം ചാർജ് ചെയ്യുന്ന EV ഉടമകൾ, ബാങ്കിംഗിൽ നിന്ന് പ്രതീക്ഷിക്കുന്നതിലും കുറഞ്ഞ നേട്ടമേ കാണൂ.</p>
 
 <div class="post-callout">
   <span class="callout-icon">⚡</span>
-  <div><strong>ഒരു EV-ക്ക് rule of thumb</strong><p>~40 km/day commute-ന് baseline-ന് മുകളിൽ <strong>1.5–2.5 kW extra solar</strong> (അല്ലെങ്കിൽ disciplined daytime charging).</p></div>
+  <div><strong>ഒരു EV-ക്കുള്ള പ്രായോഗിക കണക്ക്</strong><p>ഏകദേശം 40 കിലോമീറ്റർ ദൈനംദിന യാത്രയ്ക്ക്, നിലവിലെ വീട്ടുപയോഗത്തിന് പുറമേ <strong>1.5–2.5 kW അധിക സോളാർ ശേഷി</strong> (അല്ലെങ്കിൽ ക്രമമായ പകൽ ചാർജിംഗ്) പലപ്പോഴും മതി — മുഴുവൻ സിസ്റ്റം വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യേണ്ടതില്ല.</p></div>
 </div>
 
-<h2>Charger type vs solar</h2>
+<h2>ചാർജർ തരവും സോളാർ ആവശ്യവും</h2>
 <div class="cost-table">
-  <div class="cost-row cost-row--header"><span>Charger</span><span>Typical use</span><span>Extra energy/day</span></div>
-  <div class="cost-row"><span>2.3 kW plug</span><span>6–8 hrs night</span><span>~12–18 kWh</span></div>
-  <div class="cost-row"><span>3.3 kW wall box</span><span>3–5 hrs</span><span>~10–16 kWh</span></div>
-  <div class="cost-row"><span>7.4 kW AC</span><span>1.5–2 hrs</span><span>~11–15 kWh</span></div>
-  <div class="cost-row"><span>Daytime solar charge</span><span>10 am – 3 pm</span><span>Direct self-use — best</span></div>
+  <div class="cost-row cost-row--header"><span>വീട്ടിലെ ചാർജർ</span><span>സാധാരണ ദൈനംദിന ഉപയോഗം</span><span>അധിക ദൈനംദിന ഊർജം</span></div>
+  <div class="cost-row"><span>2.3 kW (15A പ്ലഗ്)</span><span>രാത്രി 6–8 മണിക്കൂർ</span><span>~12–18 kWh</span></div>
+  <div class="cost-row"><span>3.3 kW വാൾ ബോക്സ്</span><span>3–5 മണിക്കൂർ</span><span>~10–16 kWh</span></div>
+  <div class="cost-row"><span>7.4 kW AC ചാർജർ</span><span>1.5–2 മണിക്കൂർ</span><span>~11–15 kWh</span></div>
+  <div class="cost-row"><span>പകൽ സോളാർ ചാർജിംഗ്</span><span>രാവിലെ 10 – ഉച്ചകഴിഞ്ഞ് 3</span><span>നേരിട്ടുള്ള സ്വയം ഉപയോഗം — ഏറ്റവും മെച്ചം</span></div>
 </div>
 
-<h2>കേരളത്തിൽ മൂന്ന് strategies</h2>
+<h2>കേരളത്തിൽ ഫലിക്കുന്ന മൂന്ന് മാർഗങ്ങൾ</h2>
 <ul class="post-list">
-  <li><strong>Rooftop upsize</strong> — <a href="/ml/solar-calculator/">calculator</a> EV section.</li>
-  <li><strong>Solar hours-ൽ charge</strong> — 9 am–4 pm self-consumption max.</li>
-  <li><strong>Battery</strong> — night must-charge-ആ면 <a href="/ml/blog/solar-battery-storage-kerala-2026/">battery guide</a>.</li>
+  <li><strong>റൂഫ്ടോപ്പ് സിസ്റ്റം വലുതാക്കുക</strong> — EV എണ്ണം, ചാർജറിന്റെ kW, ആഴ്ചയിലെ ഓട്ടം എന്നിവ അനുസരിച്ച് 1.5–3 kW കൂട്ടുക. ഇതിനായി തന്നെ ഞങ്ങളുടെ <a href="/ml/solar-calculator/">സോളാർ കാൽക്കുലേറ്ററിൽ</a> EV വിഭാഗമുണ്ട്.</li>
+  <li><strong>സോളാർ സമയത്ത് ചാർജ് ചെയ്യുക</strong> — രാവിലെ 9 മുതൽ വൈകുന്നേരം 4 വരെ ജോലിസ്ഥലത്തോ വീട്ടിലോ ചാർജ് ചെയ്യുന്നത് സ്വയം ഉപയോഗം കൂട്ടുകയും പീക്ക് സമയത്ത് ഗ്രിഡിൽ നിന്നുള്ള എടുപ്പ് കുറയ്ക്കുകയും ചെയ്യും.</li>
+  <li><strong>രാത്രി ചാർജിംഗിന് ബാറ്ററി സ്റ്റോറേജ് ചേർക്കുക</strong> — സൂര്യാസ്തമയത്തിന് ശേഷം ചാർജ് ചെയ്യേണ്ടിവരികയും ഒന്നിലധികം AC ഓടിക്കുകയും ചെയ്യുമ്പോൾ ഇത് പ്രയോജനകരമാണ്. വിശദാംശങ്ങൾക്ക് ഞങ്ങളുടെ <a href="/ml/blog/solar-battery-storage-kerala-2026/">ബാറ്ററി ഗൈഡ്</a> കാണുക.</li>
 </ul>
 
-<h2>Subsidy 2026</h2>
-<p>PM സൂര്യ ഘർ ₹78,000 വരെ — ജൂൺ 2026-ൽ ALMM panels required. EV subsidy tier മാറ്റുന്നില്ല; kW install ചെയ്യേണ്ട size മാറ്റുന്നു.</p>
+<h2>2026-ലെ സബ്സിഡിയും നിയമങ്ങളും</h2>
+<p>PM സൂര്യ ഘർ ഇപ്പോഴും നിയമാനുസൃത ഗാർഹിക സിസ്റ്റങ്ങൾക്ക് ₹78,000 വരെ നൽകുന്നു. 2026 ജൂൺ മുതൽ സബ്സിഡി ലഭിക്കുന്ന ഇൻസ്റ്റാളേഷനുകൾക്ക് ALMM ലിസ്റ്റിലുള്ള പാനലുകൾ നിർബന്ധമാണ്. EV ചാർജിംഗ് സബ്സിഡി സ്ലാബുകൾ മാറ്റുന്നില്ല; പക്ഷേ നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യേണ്ട kW മാറ്റും. ബാങ്കിംഗ് പരിധി മനസ്സിലാക്കാതെ വലുപ്പം കൂട്ടിയാൽ മേൽക്കൂര ഇടം പാഴാകും. ചെറുതാക്കിയാൽ കാറിന് പീക്ക് നിരക്കിലുള്ള ഗ്രിഡ് വൈദ്യുതി വാങ്ങേണ്ടിവരും.</p>
 
-<h2>Example: 5 kW home + one EV</h2>
-<p>2 AC, geyser, ₹5,000 bill → often 4–5 kW. 3.3 kW × 4 hrs × 5 days/week → ~3–4 extra units/day avg. Many families <strong>6–7 kW</strong> or 5 kW + strict daytime charging.</p>
+<h2>ഉദാഹരണം: 5 kW വീടും ഒരു EV-യും</h2>
+<p>വീട്ടിലെ അടിസ്ഥാനം: രണ്ട് AC, ഗീസർ, പ്രതിമാസം ₹5,000 ബിൽ — പലപ്പോഴും 4–5 kW ആയി കണക്കാക്കും. ഒരു EV കൂട്ടുക: 3.3 kW × 4 മണിക്കൂർ × ആഴ്ചയിൽ 5 ദിവസം. ഇത് ശരാശരി ദിവസം ഏകദേശം 3–4 അധിക യൂണിറ്റാണ്. പല കുടുംബങ്ങളും <strong>6–7 kW സിസ്റ്റത്തിലോ</strong>, കർശനമായ പകൽ ചാർജിംഗ് ശീലത്തോടെ 5 kW സിസ്റ്റത്തിലോ എത്തുന്നു.</p>
+<p>കൃത്യമായ വലുപ്പം മേൽക്കൂരയുടെ വിസ്തീർണം, നിഴൽ, സോളാർ സമയത്ത് ആരെങ്കിലും വീട്ടിലുണ്ടോ എന്നിവയെ ആശ്രയിച്ചിരിക്കുന്നു. അതുകൊണ്ടാണ് WhatsApp ഊഹത്തേക്കാൾ സൈറ്റ് സർവേ മെച്ചം.</p>
 
 <div class="post-cta">
-  <h3>വീടും EV-യും ഒരുമിച്ച് size ചെയ്യുക</h3>
-  <p>റയെന്ന എനർജി integrated systems — honest EV load modelling.</p>
+  <h3>വീടിനും EV-ക്കും ഒരുമിച്ച് സോളാർ വലുപ്പം നിശ്ചയിക്കുക</h3>
+  <p>റയെന്ന എനർജി കേരളത്തിലുടനീളം സംയോജിത സിസ്റ്റങ്ങൾ ഡിസൈൻ ചെയ്യുന്നു — PM സൂര്യ ഘർ എംപാനൽഡ്, ALMM അനുസൃതം, EV ലോഡ് സത്യസന്ധമായി കണക്കാക്കി.</p>
   <div class="post-cta__actions">
-    <a href="/ml/solar-calculator/" class="btn btn-primary">കാൽക്കുലേറ്റർ പരീക്ഷിക്കുക →</a>
+    <a href="/ml/solar-calculator/" class="btn btn-primary">സോളാർ കാൽക്കുലേറ്റർ പരീക്ഷിക്കുക →</a>
     <a href="/ml/contact/" class="btn btn-cta-secondary">സൗജന്യ സൈറ്റ് സർവേ ബുക്ക് ചെയ്യുക</a>
   </div>
 </div>`,
